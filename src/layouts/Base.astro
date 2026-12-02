@@ -1,0 +1,48 @@
+---
+// Struttura comune: <head>, colori della palette, stili e script della pagina.
+import { site } from '../lib/site';
+import '../styles/style.css';
+import '../styles/about.css';
+import '../styles/catalog.css';
+import '../styles/tunnel.css';
+import '../styles/method.css';
+import '../styles/social.css';
+import '../styles/pages.css';
+
+interface Props { title: string; description: string; withScripts?: boolean }
+const { title, description, withScripts = true } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL('/og-imprint.jpg', Astro.site).href : '/og-imprint.jpg';
+---
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content={site.palette.brand}>
+<title>{title}</title>
+<meta name="description" content={description}>
+{canonical && <link rel="canonical" href={canonical}>}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="IMPRINT">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style is:inline set:html={site.themeCss}></style>
+</head>
+<body>
+<slot />
+{withScripts && (
+  <>
+    <script is:inline set:html={site.bootScript}></script>
+    <script is:inline src={site.modelViewer}></script>
+    {site.scripts.map((src) => <script is:inline src={src}></script>)}
+  </>
+)}
+</body>
+</html>

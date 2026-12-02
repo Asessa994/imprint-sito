@@ -1,0 +1,14 @@
+/* Regole generali e pagine semplici (/privacy, 404). */
+.stage[data-section=footer] .controls,.stage[data-section=footer] .scroll-prompt{opacity:0;visibility:hidden;pointer-events:none}
+[data-no-layout-editor] .layout-tools{display:none!important}
+.simple-page a{color:var(--imprint-brand);text-underline-offset:3px}
+
+/* pagine semplici (/privacy, 404): niente strappi, scorrimento normale */
+.simple-page{min-height:100svh;background:var(--imprint-footer);color:var(--imprint-footer-text)}
+.simple-head{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:0 auto;padding:22px 44px 0;font:700 1rem/1.2 Arial,Helvetica,sans-serif}
+.simple-head img{display:block;width:64px;height:64px}
+.simple-text{max-width:760px;margin:0 auto;padding:clamp(40px,8svh,90px) 28px 80px;font:400 1.0625rem/1.65 Arial,Helvetica,sans-serif}
+.simple-text h1{margin:0 0 28px;font:500 clamp(2.6rem,6vw,4.5rem)/1.05 ImprintTight,Arial,Helvetica,sans-serif;letter-spacing:-.05em}
+.simple-text h2{margin:34px 0 10px;font:600 1.375rem/1.25 ImprintTight,Arial,Helvetica,sans-serif}
+.simple-text .todo{padding:2px 6px;border-radius:6px;background:#fff3c4;color:#5c4400}
+@media(max-width:600px){.simple-head{padding:16px 20px 0}}

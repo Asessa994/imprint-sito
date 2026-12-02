@@ -1,0 +1,28 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# file con ?v= nell'indirizzo: cambiano nome a ogni modifica, si possono tenere a lungo
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# modelli e immagini: un giorno
+/assets/models/*
+  Cache-Control: public, max-age=86400
+/assets/model-frames/*
+  Cache-Control: public, max-age=86400
+/assets/catalog/*
+  Cache-Control: public, max-age=86400
+/assets/social/*
+  Cache-Control: public, max-age=86400
+/assets/founders/*
+  Cache-Control: public, max-age=86400
+/assets/intro/*
+  Cache-Control: public, max-age=86400
+/assets/story/*
+  Cache-Control: public, max-age=3600

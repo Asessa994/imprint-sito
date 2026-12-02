@@ -1,0 +1,65 @@
+/* Independent product models surround the copy in the native scrolling sheet. */
+.catalog-content{max-width:1512px;margin:0 auto;padding:clamp(170px,21svh,240px) 44px 190px;color:var(--imprint-text);overflow-x:clip}
+.stage[data-section=products] .controls,.stage[data-section=products] .scroll-prompt{opacity:0;visibility:hidden;pointer-events:none}
+body:has(#stage[data-section=products]) .layout-tools{visibility:hidden;pointer-events:none}
+.catalog-title{margin:0;text-align:center;font-family:ImprintTight,Arial,Helvetica,sans-serif;font-size:clamp(3.5rem,7.8vw,8rem);font-weight:500;line-height:1.04;letter-spacing:-.055em}
+.catalog-title span{color:var(--imprint-accent)}
+.catalog-orbit{position:relative;width:min(1180px,100%);height:740px;margin:50px auto 0;isolation:isolate}
+.catalog-center{position:absolute;left:50%;top:45%;width:43%;max-width:480px;transform:translate(-50%,-50%);text-align:center;z-index:0;font:500 clamp(1.5rem,2.4vw,2.125rem)/1.28 ImprintTight,Arial,Helvetica,sans-serif;letter-spacing:-.025em}
+.catalog-center p{margin:0;text-wrap:pretty}
+.catalog-hint{display:block;font:400 .875rem/1.5 Arial,Helvetica,sans-serif;letter-spacing:0;color:var(--imprint-white);margin-top:25px}
+.catalog-hint-mobile{display:none}
+.catalog-item{position:absolute;left:var(--x);top:var(--y);width:var(--item-width);aspect-ratio:var(--model-aspect);transform:translate(-50%,-50%);z-index:1}
+.catalog-item[data-open=true],.catalog-item:focus-within{z-index:5}
+.catalog-item[data-product=maglia]{--x:20%;--y:20%;--item-width:300px;--tilt:-12deg;--delay:-1.3s;--drift:6.4s}
+.catalog-item[data-product=borraccia]{--x:79%;--y:18%;--item-width:168px;--tilt:13deg;--delay:-3.1s;--drift:6.9s}
+.catalog-item[data-product=notebook]{--x:11%;--y:54%;--item-width:250px;--tilt:9deg;--delay:-4.4s;--drift:7.3s}
+.catalog-item[data-product=tazza]{--x:88%;--y:53%;--item-width:280px;--tilt:-10deg;--delay:-2.2s;--drift:6.1s}
+.catalog-item[data-product=scatola]{--x:29%;--y:84%;--item-width:290px;--tilt:-8deg;--delay:-.5s;--drift:7.6s}
+.catalog-item[data-product=sticker]{--x:69%;--y:84%;--item-width:285px;--tilt:12deg;--delay:-3.8s;--drift:6.7s}
+.catalog-float{position:absolute;inset:0;transform:rotate(var(--tilt));animation:catalog-drift var(--drift) ease-in-out var(--delay) infinite;animation-play-state:paused}
+.catalog-orbit[data-visible=true] .catalog-float{animation-play-state:running}
+.catalog-item[data-open=true] .catalog-float{animation-play-state:paused}
+.catalog-visual{position:absolute;inset:0}
+.catalog-visual model-viewer,.catalog-poster{display:block;width:100%;height:100%;background:transparent;pointer-events:none;--poster-color:transparent;filter:drop-shadow(2px 0 0 #fffef6) drop-shadow(-2px 0 0 #fffef6) drop-shadow(0 2px 0 #fffef6) drop-shadow(0 -2px 0 #fffef6) drop-shadow(0 11px 9px #00000036)}
+.catalog-poster{position:absolute;inset:0;object-fit:contain;opacity:1}
+.catalog-item[data-loaded=true] .catalog-poster{visibility:hidden}
+.catalog-visual model-viewer::part(default-progress-bar){display:none}
+.catalog-hit{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.catalog-hit:focus-visible{clip-path:none!important;outline:2px solid var(--imprint-accent);outline-offset:7px;border-radius:20px}
+.catalog-bubble{position:absolute;left:50%;bottom:77%;width:236px;height:158px;transform:translate(-50%,18px) rotate(calc(-1 * var(--tilt))) scale(.75);transform-origin:42% 100%;opacity:0;visibility:hidden;pointer-events:none;filter:drop-shadow(0 5px 3px #00000030);transition:transform .28s cubic-bezier(.2,.8,.2,1.3),opacity .16s ease,visibility .16s}
+.catalog-bubble-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.catalog-bubble>span{position:absolute;inset:25px 34px 51px;display:grid;place-items:center;text-align:center;color:var(--imprint-deep);font:700 1.125rem/1.1 ImprintTight,Arial,Helvetica,sans-serif;letter-spacing:-.02em}
+.catalog-item[data-open=true] .catalog-bubble{opacity:1;visibility:visible;transform:translate(-50%,-3px) rotate(calc(-1 * var(--tilt))) scale(1)}
+@keyframes catalog-drift{0%,100%{transform:translate3d(0,0,0) rotate(var(--tilt))}50%{transform:translate3d(3px,-14px,0) rotate(calc(var(--tilt) + 1.7deg))}}
+@media(min-width:901px) and (max-width:1150px){
+.catalog-content{padding-inline:48px}.catalog-orbit{height:700px}
+.catalog-item[data-product=maglia]{--item-width:255px;--x:18%}
+.catalog-item[data-product=borraccia]{--item-width:150px;--x:82%}
+.catalog-item[data-product=notebook]{--item-width:220px;--x:10%}
+.catalog-item[data-product=tazza]{--item-width:245px;--x:90%}
+.catalog-item[data-product=scatola]{--item-width:255px}
+.catalog-item[data-product=sticker]{--item-width:250px}
+.catalog-center{width:44%;font-size:1.625rem}
+}
+@media(max-width:900px){
+.catalog-content{padding:170px 28px 210px}.catalog-title{font-size:clamp(3.25rem,8.5vw,5.75rem)}
+.catalog-orbit{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:40px 24px;max-width:650px;margin-top:60px}
+.catalog-center{position:relative;inset:auto;transform:none;width:auto;max-width:430px;grid-column:1/-1;grid-row:2;margin:8px auto 22px;font-size:clamp(1.5rem,3.8vw,1.875rem)}
+.catalog-item{position:relative;inset:auto;transform:none;width:min(100%,230px);margin:auto}
+.catalog-item[data-product=maglia]{grid-column:1;grid-row:1}
+.catalog-item[data-product=borraccia]{grid-column:2;grid-row:1;width:min(100%,145px)}
+.catalog-item[data-product=notebook]{grid-column:1;grid-row:3;width:min(100%,190px)}
+.catalog-item[data-product=tazza]{grid-column:2;grid-row:3}
+.catalog-item[data-product=scatola]{grid-column:1;grid-row:4}
+.catalog-item[data-product=sticker]{grid-column:2;grid-row:4}
+.catalog-bubble{width:190px;height:128px}.catalog-bubble>span{inset:20px 28px 40px;font-size:1.0625rem}
+.catalog-hint-desktop{display:none}.catalog-hint-mobile{display:block}
+}
+@media(max-width:600px){
+.catalog-content{padding:160px 24px 200px}.catalog-title{font-size:clamp(3rem,12.5vw,4.5rem)}
+.catalog-orbit{gap:34px 18px;margin-top:55px}.catalog-item[data-product=borraccia]{width:min(100%,125px)}
+.catalog-center{margin-top:4px;margin-bottom:12px;font-size:1.5rem;line-height:1.3}
+.catalog-hint{margin-top:18px}.catalog-bubble{width:184px;height:124px}.catalog-bubble>span{inset:20px 29px 40px;font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.catalog-float{animation:none}.catalog-bubble{transition:none}}

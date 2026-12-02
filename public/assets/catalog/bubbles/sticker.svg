@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+<defs>
+  <path id="outline-sticker" d="M38 31C67 10 100 19 120 17C157 7 188 14 208 29C235 24 253 43 245 64C265 81 260 107 239 116C231 142 208 149 183 138C163 150 143 147 126 136L90 175L98 144C75 154 49 143 46 127C20 130 10 108 25 92C8 73 17 47 38 47C32 39 33 35 38 31Z"/>
+  <pattern id="dots-sticker" width="5.3" height="5.3" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".92" fill="#004569"/></pattern>
+</defs>
+<g transform="translate(9 4)">
+  <use href="#outline-sticker" transform="translate(22 16)" fill="url(#dots-sticker)" opacity=".24"/>
+  <use href="#outline-sticker" transform="translate(12 10)" fill="url(#dots-sticker)" opacity=".78"/>
+  <use href="#outline-sticker" fill="#ffffff" stroke="#004569" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M69 10Q91 5 108 9M14 110Q17 132 37 140M183 138Q204 133 210 113Q219 121 239 116" fill="none" stroke="#004569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

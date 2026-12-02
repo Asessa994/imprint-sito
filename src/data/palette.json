@@ -1,0 +1,19 @@
+{
+  "brand": "#0072b1",
+  "accent": "#b8cce5",
+  "white": "#ffffff",
+  "text": "#ffffff",
+  "muted": "#f0f7fc",
+  "deep": "#004569",
+  "entry": "#0072b1",
+  "about": "#ffffff",
+  "products": "#0072b1",
+  "method": "#ffffff",
+  "social": "#0072b1",
+  "footer": "#ffffff",
+  "footer-text": "#004569",
+  "about-text": "#004569",
+  "about-accent": "#0072b1",
+  "method-text": "#004569",
+  "method-accent": "#0072b1"
+}

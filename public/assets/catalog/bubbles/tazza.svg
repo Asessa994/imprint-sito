@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+<defs>
+  <path id="outline-tazza" d="M39 113C14 116 6 91 23 77C6 59 19 36 42 37C36 16 58 4 76 19C88 0 116 5 121 27C143 6 176 16 177 40C199 22 229 32 226 56C253 53 268 77 251 96C267 119 242 142 219 133L232 176L191 145C169 157 150 143 142 133C121 153 94 143 87 127C65 145 38 136 39 113Z"/>
+  <pattern id="dots-tazza" width="4.9" height="4.9" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".92" fill="#004569"/></pattern>
+</defs>
+<g transform="translate(9 4)">
+  <use href="#outline-tazza" transform="translate(-11 17)" fill="url(#dots-tazza)" opacity=".24"/>
+  <use href="#outline-tazza" transform="translate(-7 11)" fill="url(#dots-tazza)" opacity=".78"/>
+  <use href="#outline-tazza" fill="#ffffff" stroke="#004569" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23 23Q31 9 46 8M13 33Q17 16 29 12" fill="none" stroke="#004569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "desktop": {
+    "cervello": {
+      "x": 61.2,
+      "y": -2.3,
+      "size": 41,
+      "angle": 3,
+      "layer": 4
+    },
+    "borraccia": {
+      "x": 9.2,
+      "y": -7.4,
+      "size": 77,
+      "angle": -20,
+      "layer": 3
+    },
+    "notebook": {
+      "x": -1,
+      "y": 3.6,
+      "size": 68,
+      "angle": 13,
+      "layer": 2
+    },
+    "scatola": {
+      "x": -9.4,
+      "y": -2.4,
+      "size": 54,
+      "angle": 12,
+      "layer": 5
+    },
+    "gatto": {
+      "x": -54.2,
+      "y": 15.6,
+      "size": 73,
+      "angle": 6,
+      "layer": 5
+    },
+    "portatarga": {
+      "x": 0,
+      "y": 0,
+      "size": 192,
+      "angle": -10,
+      "layer": 5
+    }
+  },
+  "mobile": {
+    "cervello": {
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "angle": -10,
+      "layer": 4
+    },
+    "borraccia": {
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "angle": -20,
+      "layer": 3
+    },
+    "notebook": {
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "angle": 13,
+      "layer": 2
+    },
+    "scatola": {
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "angle": 12,
+      "layer": 1
+    },
+    "gatto": {
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "angle": -6,
+      "layer": 4
+    },
+    "portatarga": {
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "angle": -2,
+      "layer": 5
+    }
+  }
+}

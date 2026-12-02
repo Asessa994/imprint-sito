@@ -1,0 +1,64 @@
+/* The next blue sheet: five models in front of three folded photo stickers. */
+.social-content{max-width:1512px;margin:0 auto;padding:clamp(170px,21svh,240px) 40px 190px;color:var(--imprint-text);overflow-x:clip}
+.social-title{max-width:1250px;margin:0 auto;text-align:center;font:500 clamp(3.5rem,7.8vw,8rem)/1.04 ImprintTight,Arial,sans-serif;letter-spacing:-.055em;text-wrap:balance}
+.social-title span{color:var(--imprint-accent)}
+.social-collage{position:relative;width:min(1120px,100%);height:760px;margin:45px auto 0;isolation:isolate}
+.social-model{position:absolute;left:var(--x);top:var(--y);width:var(--model-width);aspect-ratio:var(--aspect,1);transform:translate(-50%,-50%);z-index:var(--layer,3)}
+.social-instagram{--x:51%;--y:43%;--model-width:540px;--tilt:-9deg;--time:7.2s;--delay:-1.3s;--layer:3}
+.social-tiktok{--x:74%;--y:75%;--model-width:285px;--tilt:11deg;--time:6.4s;--delay:-3.2s;--layer:6}
+.social-mug{--x:86%;--y:47%;--model-width:270px;--tilt:13deg;--aspect:360/340;--time:7.9s;--delay:-2.1s;--layer:4}
+.social-duck{--x:19%;--y:73%;--model-width:260px;--tilt:-13deg;--aspect:256/224;--time:6.8s;--delay:-4.3s;--layer:5}
+.social-brain{--x:29%;--y:20%;--model-width:190px;--tilt:-10deg;--aspect:320/280;--time:8.1s;--delay:-.8s;--layer:4}
+.social-float{position:absolute;inset:0;transform:rotate(var(--tilt));animation:social-drift var(--time) ease-in-out var(--delay) infinite;animation-play-state:paused}
+.social-collage[data-visible=true] .social-float{animation-play-state:running}
+.social-model:focus-within .social-float,.social-model:has(.social-link:hover) .social-float{animation-play-state:paused}
+.social-visual{position:absolute;inset:0;transition:scale .25s ease}
+.social-model:has(.social-link:hover) .social-visual,.social-model:focus-within .social-visual{scale:1.04}
+.social-visual model-viewer,.social-poster{display:block;width:100%;height:100%;background:transparent;pointer-events:none;--poster-color:transparent;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 13px 10px #00456950)}
+.social-poster{position:absolute;inset:0;object-fit:contain;opacity:1}
+.social-model[data-loaded=true] .social-poster{visibility:hidden}
+.social-brain model-viewer{visibility:hidden}
+.social-brain[data-loaded=true] model-viewer{visibility:visible}
+.social-visual model-viewer::part(default-progress-bar){display:none}
+.social-link{position:absolute;inset:0;display:block;touch-action:pan-y;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.social-link:focus-visible{outline:0}
+.social-model:has(.social-link:focus-visible) .social-visual{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 2px #fff)}
+.social-photo{--fold:32px;position:absolute;left:var(--x);top:var(--y);width:var(--photo-width);aspect-ratio:var(--ratio);margin:0;transform:translate(-50%,-50%) rotate(var(--angle));z-index:1;filter:drop-shadow(0 12px 10px #00456945)}
+.social-photo-packaging{--x:15%;--y:35%;--photo-width:210px;--ratio:305/414;--angle:-11deg}
+.social-photo-divise{--x:80%;--y:24%;--photo-width:230px;--ratio:207/266;--angle:10deg}
+.social-photo-adesivi{--x:41%;--y:77%;--photo-width:210px;--ratio:309/414;--angle:6deg}
+.social-photo-paper{position:absolute;inset:0;padding:6px;background:var(--imprint-white);border-radius:14px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--fold)),calc(100% - var(--fold)) 100%,0 100%)}
+.social-photo-paper img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:white}
+/* The diagonal crease matches the paper cut with a 1px underlap. The curved
+   free edge folds onto the photo, so the white back covers the printed face. */
+.social-photo-fold{position:absolute;right:0;bottom:0;width:calc(var(--fold) + 1px);height:calc(var(--fold) + 1px);overflow:visible;pointer-events:none}
+.stage[data-section=social] .controls,.stage[data-section=social] .scroll-prompt{opacity:0;visibility:hidden;pointer-events:none}
+body:has(#stage[data-section=social]) .layout-tools{visibility:hidden;pointer-events:none}
+@keyframes social-drift{0%,100%{transform:translate3d(0,0,0) rotate(var(--tilt))}50%{transform:translate3d(3px,-13px,0) rotate(calc(var(--tilt) + 1.4deg))}}
+@media(min-width:701px) and (max-width:1100px){
+ .social-content{padding-inline:48px}.social-collage{height:770px}
+ .social-instagram{--model-width:480px;--x:50%}
+ .social-tiktok{--model-width:255px;--x:75%}
+ .social-mug{--model-width:240px;--x:87%}
+ .social-duck{--model-width:220px;--x:17%}
+ .social-brain{--model-width:165px;--x:28%}
+ .social-photo-packaging{--photo-width:175px;--x:13%}
+ .social-photo-divise{--photo-width:190px;--x:83%}
+ .social-photo-adesivi{--photo-width:190px}
+}
+@media(max-width:700px){
+ .social-content{padding:160px 24px 190px}.social-title{font-size:clamp(3rem,11.5vw,4.5rem)}
+ .social-collage{height:clamp(640px,173vw,820px);margin-top:42px}
+ .social-instagram{--x:48%;--y:43%;--model-width:clamp(240px,66vw,390px)}
+ .social-tiktok{--x:76%;--y:74%;--model-width:clamp(155px,40vw,235px)}
+ .social-mug{--x:86%;--y:45%;--model-width:clamp(130px,32vw,195px)}
+ .social-duck{--x:15%;--y:71%;--model-width:clamp(140px,34vw,200px)}
+ .social-brain{--x:29%;--y:18%;--model-width:clamp(135px,34vw,185px)}
+ .social-photo{--fold:23px}
+ .social-photo-paper{padding:5px;border-radius:12px}.social-photo-paper img{border-radius:7px}
+ .social-photo-packaging{--x:17%;--y:34%;--photo-width:clamp(100px,28vw,175px)}
+ .social-photo-divise{--x:79%;--y:23%;--photo-width:clamp(110px,29vw,185px)}
+ .social-photo-adesivi{--x:40%;--y:78%;--photo-width:clamp(120px,31vw,190px)}
+}
+@media(prefers-reduced-motion:reduce){.social-float{animation:none}.social-visual{transition:none}}
+@media(forced-colors:active){.social-link:focus-visible{outline:3px solid Highlight;outline-offset:4px}}

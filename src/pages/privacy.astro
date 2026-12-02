@@ -1,0 +1,33 @@
+---
+// BOZZA da far verificare: completare le parti evidenziate prima della pubblicazione.
+import Simple from '../layouts/Simple.astro';
+import { site } from '../lib/site';
+const c = site.contatti;
+---
+<Simple title="Informativa privacy — IMPRINT" description="Informativa privacy del sito IMPRINT.">
+  <article class="simple-text">
+    <h1>Informativa privacy</h1>
+    <p><span class="todo">Bozza da completare e far verificare prima della pubblicazione.</span></p>
+
+    <h2>Titolare del trattamento</h2>
+    <p>{c.ragioneSociale}, {c.citta}{c.partitaIva ? `, P. IVA ${c.partitaIva}` : ''}. <span class="todo">Indirizzo completo e email di contatto per la privacy.</span></p>
+
+    <h2>Quali dati raccogliamo</h2>
+    <p>Il sito non ha moduli e non raccoglie dati personali. Se ci contatti (per esempio su WhatsApp, per email o sui social), usiamo i dati che ci mandi solo per risponderti.</p>
+
+    <h2>Perché li usiamo</h2>
+    <p>Solo per risponderti e preparare il preventivo che ci hai chiesto (misure precontrattuali richieste da te). Non li usiamo per newsletter o pubblicità.</p>
+
+    <h2>Chi li tratta per noi</h2>
+    <p>Il sito è ospitato da Cloudflare. <span class="todo">Verificare i fornitori e i relativi accordi sul trattamento dei dati.</span></p>
+
+    <h2>Per quanto tempo</h2>
+    <p><span class="todo">Indicare il periodo di conservazione delle richieste.</span></p>
+
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiederci in qualsiasi momento di vedere, correggere o cancellare i tuoi dati, e puoi rivolgerti al Garante per la protezione dei dati personali. <span class="todo">Indicare come esercitarli (email).</span></p>
+
+    <h2>Cookie</h2>
+    <p>Il sito non usa cookie né strumenti di statistica o di profilazione.</p>
+  </article>
+</Simple>

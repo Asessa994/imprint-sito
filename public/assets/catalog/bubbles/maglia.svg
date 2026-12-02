@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+<defs>
+  <path id="outline-maglia" d="M35 104C12 103 9 82 22 66C8 48 26 25 48 29C56 10 84 11 99 24C116 4 144 10 152 25C171 4 206 13 209 36C237 30 258 49 247 72C269 87 259 115 237 118C234 141 205 151 186 138C168 155 140 151 127 139L93 176L102 145C83 156 56 149 53 131C29 136 16 117 35 104Z"/>
+  <pattern id="dots-maglia" width="5.1" height="5.1" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".92" fill="#004569"/></pattern>
+</defs>
+<g transform="translate(9 4)">
+  <use href="#outline-maglia" transform="translate(22 16)" fill="url(#dots-maglia)" opacity=".24"/>
+  <use href="#outline-maglia" transform="translate(12 10)" fill="url(#dots-maglia)" opacity=".78"/>
+  <use href="#outline-maglia" fill="#ffffff" stroke="#004569" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 45Q28 19 54 14M23 31Q35 14 57 11" fill="none" stroke="#004569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

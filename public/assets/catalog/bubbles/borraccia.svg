@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+<defs>
+  <path id="outline-borraccia" d="M32 96C10 90 12 65 29 57C17 34 38 16 60 22C77 7 104 13 114 28C131 8 159 14 166 32C185 17 214 27 214 46C241 40 259 58 249 78C266 98 246 123 225 120L237 174L202 139C190 145 176 139 168 130C152 149 124 148 111 134C92 150 66 137 66 122C45 132 23 119 32 96Z"/>
+  <pattern id="dots-borraccia" width="4.8" height="4.8" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".92" fill="#004569"/></pattern>
+</defs>
+<g transform="translate(9 4)">
+  <use href="#outline-borraccia" transform="translate(-12 16)" fill="url(#dots-borraccia)" opacity=".24"/>
+  <use href="#outline-borraccia" transform="translate(-8 10)" fill="url(#dots-borraccia)" opacity=".78"/>
+  <use href="#outline-borraccia" fill="#ffffff" stroke="#004569" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M218 21Q239 25 252 42M230 14Q250 21 261 36" fill="none" stroke="#004569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

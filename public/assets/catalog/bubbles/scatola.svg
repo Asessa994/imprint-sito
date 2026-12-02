@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+<defs>
+  <path id="outline-scatola" d="M32 58L28 34L62 39L72 13L100 29L120 12L144 30L172 11L187 32L218 20L221 48L251 52L239 77L262 96L240 113L247 139L215 134L208 160L181 145L150 153L135 139L96 177L103 147L76 150L64 132L36 139L38 115L15 105L30 83L15 67Z"/>
+  <pattern id="dots-scatola" width="5.1" height="5.1" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".92" fill="#004569"/></pattern>
+</defs>
+<g transform="translate(9 4)">
+  <use href="#outline-scatola" transform="translate(21 16)" fill="url(#dots-scatola)" opacity=".24"/>
+  <use href="#outline-scatola" transform="translate(11 10)" fill="url(#dots-scatola)" opacity=".78"/>
+  <use href="#outline-scatola" fill="#ffffff" stroke="#004569" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M239 25L250 16M254 39L268 36" fill="none" stroke="#004569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

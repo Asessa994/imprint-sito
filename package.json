@@ -1,0 +1,26 @@
+{
+  "name": "imprint-sito-astro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IMPRINT: sito vetrina in Astro, ospitato su Cloudflare",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "predev": "node scripts/prepare.mjs",
+    "dev": "astro dev",
+    "prebuild": "node scripts/prepare.mjs",
+    "build": "astro build",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "migra": "python tools/migra-da-prototipo.py && node scripts/prepare.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

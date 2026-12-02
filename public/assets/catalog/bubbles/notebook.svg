@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" fill="none">
+<defs>
+  <path id="outline-notebook" d="M42 25Q55 12 76 25Q91 10 108 23Q126 8 144 22Q164 10 180 24Q202 12 218 31Q245 26 248 50Q266 65 252 83Q266 105 245 118Q237 143 211 135Q194 150 176 137Q155 151 137 139L101 175L107 143Q86 154 68 139Q43 146 34 126Q10 115 26 93Q9 73 29 59Q18 35 42 25Z"/>
+  <pattern id="dots-notebook" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".92" fill="#004569"/></pattern>
+</defs>
+<g transform="translate(9 4)">
+  <use href="#outline-notebook" transform="translate(23 15)" fill="url(#dots-notebook)" opacity=".24"/>
+  <use href="#outline-notebook" transform="translate(13 9)" fill="url(#dots-notebook)" opacity=".78"/>
+  <use href="#outline-notebook" fill="#ffffff" stroke="#004569" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 35L24 25M11 53L19 45" fill="none" stroke="#004569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

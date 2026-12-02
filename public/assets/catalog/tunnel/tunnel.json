@@ -1,0 +1,172 @@
+[
+ {
+  "name": "tazza-a",
+  "w": 414,
+  "h": 420
+ },
+ {
+  "name": "tazza-b",
+  "w": 379,
+  "h": 397
+ },
+ {
+  "name": "scatola_imprint-a",
+  "w": 318,
+  "h": 420
+ },
+ {
+  "name": "scatola_imprint-b",
+  "w": 397,
+  "h": 373
+ },
+ {
+  "name": "borraccia-a",
+  "w": 116,
+  "h": 420
+ },
+ {
+  "name": "borraccia-b",
+  "w": 100,
+  "h": 420
+ },
+ {
+  "name": "paperella_modello-a",
+  "w": 367,
+  "h": 347
+ },
+ {
+  "name": "paperella_modello-b",
+  "w": 365,
+  "h": 351
+ },
+ {
+  "name": "cervello-a",
+  "w": 420,
+  "h": 311
+ },
+ {
+  "name": "cervello-b",
+  "w": 420,
+  "h": 321
+ },
+ {
+  "name": "notebook-a",
+  "w": 299,
+  "h": 420
+ },
+ {
+  "name": "notebook-b",
+  "w": 294,
+  "h": 419
+ },
+ {
+  "name": "bag-a",
+  "w": 395,
+  "h": 420
+ },
+ {
+  "name": "bag-b",
+  "w": 420,
+  "h": 367
+ },
+ {
+  "name": "portatarga-a",
+  "w": 419,
+  "h": 116
+ },
+ {
+  "name": "portatarga-b",
+  "w": 420,
+  "h": 146
+ },
+ {
+  "name": "scatola_gatto-a",
+  "w": 378,
+  "h": 420
+ },
+ {
+  "name": "scatola_gatto-b",
+  "w": 420,
+  "h": 338
+ },
+ {
+  "name": "biglietto-a",
+  "w": 420,
+  "h": 268
+ },
+ {
+  "name": "biglietto-b",
+  "w": 420,
+  "h": 268
+ },
+ {
+  "name": "penna-a",
+  "w": 60,
+  "h": 420
+ },
+ {
+  "name": "penna-b",
+  "w": 60,
+  "h": 420
+ },
+ {
+  "name": "spilla-a",
+  "w": 216,
+  "h": 420
+ },
+ {
+  "name": "spilla-b",
+  "w": 212,
+  "h": 420
+ },
+ {
+  "name": "portachiavi-a",
+  "w": 111,
+  "h": 420
+ },
+ {
+  "name": "portachiavi-b",
+  "w": 107,
+  "h": 420
+ },
+ {
+  "name": "astuccio-a",
+  "w": 420,
+  "h": 215
+ },
+ {
+  "name": "astuccio-b",
+  "w": 420,
+  "h": 226
+ },
+ {
+  "name": "maglia_sport-a",
+  "w": 395,
+  "h": 420
+ },
+ {
+  "name": "maglia_sport-b",
+  "w": 400,
+  "h": 420
+ },
+ {
+  "name": "maglia-a",
+  "w": 359,
+  "h": 420
+ },
+ {
+  "name": "maglia-b",
+  "w": 352,
+  "h": 420
+ },
+ {
+  "name": "sticker-a",
+  "w": 420,
+  "h": 420
+ },
+ {
+  "name": "sticker-b",
+  "w": 390,
+  "h": 420
+ }
+]

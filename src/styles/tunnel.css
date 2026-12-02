@@ -1,0 +1,31 @@
+/* Prodotti: allo scroll i sei prodotti volano verso chi guarda e parte un tunnel di adesivi
+   con tutti gli altri modelli 3D; al centro compare "E tanto altro ancora…". Pilotato da tunnel.js. */
+.catalog-head{padding-bottom:0}
+.catalog-tunnel{position:relative;overflow-x:clip;color:var(--imprint-text)}
+.catalog-tunnel-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.catalog-tunnel-scene{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 50%;pointer-events:none;z-index:0}
+.catalog-tunnel-items{position:absolute;inset:0;transform-style:preserve-3d}
+.catalog-tunnel-item{position:absolute;left:50%;top:50%;display:block;height:auto;max-width:none;opacity:0;visibility:hidden;will-change:transform,opacity;user-select:none;-webkit-user-drag:none}
+.catalog-tunnel-text{position:absolute;left:50%;top:50%;z-index:2;width:min(92vw,1100px);margin:0;text-align:center;color:var(--imprint-white);font-family:ImprintTight,Arial,Helvetica,sans-serif;font-size:clamp(3.25rem,8vw,8.5rem);font-weight:500;line-height:1.02;letter-spacing:-.055em;text-wrap:balance;opacity:var(--text-opacity,0);transform:translate(-50%,-50%) scale(var(--text-scale,.85));text-shadow:0 6px 30px #00000038}
+.catalog-tunnel-text span{color:var(--imprint-accent)}
+.catalog-tunnel-stage{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.catalog-tunnel-run{height:360svh}
+.catalog-tail{height:190px}
+@media(min-width:901px){
+ .catalog-tunnel-stage .catalog-orbit{width:min(1180px,calc(100% - 88px));margin:0;transform:scale(var(--orbit-fit,1));pointer-events:auto}
+ .catalog-tunnel .catalog-item{transform:translate(-50%,-50%) translate(var(--fly-x,0px),var(--fly-y,0px)) scale(var(--fly-s,1));opacity:var(--fly-o,1)}
+ .catalog-tunnel .catalog-center{opacity:var(--center-o,1);transform:translate(-50%,-50%) scale(var(--center-s,1))}
+ .catalog-tunnel[data-phase=fly] .catalog-hit{pointer-events:none}
+ .catalog-tunnel[data-phase=fly] .catalog-float{animation-play-state:paused}
+}
+@media(max-width:900px){
+ /* Su schermi stretti i prodotti restano in colonna; il tunnel parte subito dopo, a tutto schermo */
+ .catalog-tunnel{display:flex;flex-direction:column}
+ .catalog-tunnel-sticky{display:contents}
+ .catalog-tunnel-stage{position:relative;inset:auto;display:block;order:1;padding:0 28px;pointer-events:auto}
+ .catalog-tunnel-scene{position:sticky;top:0;order:2;height:100svh;overflow:hidden}
+ .catalog-tunnel-run{order:3;height:230svh}
+ .catalog-tunnel-text{font-size:clamp(2.75rem,11vw,5rem)}
+}
+@media(max-width:600px){.catalog-tunnel-stage{padding:0 24px}.catalog-tail{height:150px}}
+@media(prefers-reduced-motion:reduce){.catalog-tunnel-run{height:70svh}}

@@ -1,0 +1,8 @@
+{
+  // Configurazione Cloudflare Workers. Il punto di ingresso e i file statici li imposta l'adattatore Astro.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "imprint-sito",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true }
+}
