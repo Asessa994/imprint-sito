@@ -8,6 +8,7 @@ import '../styles/tunnel.css';
 import '../styles/method.css';
 import '../styles/social.css';
 import '../styles/pages.css';
+import '../styles/loader.css';
 
 interface Props { title: string; description: string; withScripts?: boolean }
 const { title, description, withScripts = true } = Astro.props;
@@ -40,6 +41,7 @@ const ogImage = Astro.site ? new URL('/og-imprint.jpg', Astro.site).href : '/og-
 {withScripts && (
   <>
     <script is:inline set:html={site.bootScript}></script>
+    <script is:inline src={site.loader}></script>
     <script is:inline src={site.modelViewer}></script>
     {site.scripts.map((src) => <script is:inline src={src}></script>)}
   </>

@@ -2,7 +2,11 @@
 // Generato da tools/migra-da-prototipo.py: le modifiche manuali vanno fatte qui, non nel prototipo.
 import { site } from '../lib/site';
 ---
-<main id="stage" class="stage" data-phase="loading" data-interaction="waiting" data-progress="0" data-peel-progress="0" data-peel-state="attached" data-sound-state="locked" data-sound-kind="uploaded-recording" data-sound-segments="0">
+<div class="intro-loader" id="intro-loader" role="progressbar" aria-label="Caricamento del sito" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <p class="intro-loader-count" id="intro-loader-count" aria-hidden="true">0</p>
+  <p class="intro-loader-error" id="intro-loader-error" role="alert" hidden></p>
+</div>
+<main id="stage" class="stage" data-arrival="waiting" data-phase="loading" data-interaction="waiting" data-progress="0" data-peel-progress="0" data-peel-state="attached" data-sound-state="locked" data-sound-kind="uploaded-recording" data-sound-segments="0">
 <h1 class="sr-only">IMPRINT: tira l’angolo dell’adesivo e scopri impronta e gadget</h1>
 <canvas id="scene" aria-label="Adesivo IMPRINT con bordo bianco e angolo superiore sinistro piegato. Trascina l’angolo verso destra per strappare il logo. Solo dopo lo strappo emergono l’impronta, il cervello piccolo in basso, la borraccia, il notebook centrale, la scatola e la scatola con il gatto in 3D. Per ultima arriva la targa, con un piccolo impatto sul logo in basso al centro. Poi scorri in basso per staccare l’intera composizione dal basso verso l’alto; risali per riattaccarla."></canvas>
 <div id="gadget-layer" class="gadget-layer" inert aria-label="Modelli 3D IMPRINT">
@@ -18,7 +22,7 @@ import { site } from '../lib/site';
   <model-viewer src="assets/models/portatarga.glb" alt="" aria-hidden="true" inert tabindex="-1" loading="eager" interaction-prompt="none" camera-target="auto auto auto" camera-orbit="0deg 82deg 0.49m" field-of-view="26deg" shadow-intensity="0" tone-mapping="neutral" exposure="1"></model-viewer>
   <button class="hero-plate-hit" type="button" aria-label="Ruota la targa IMPRINT" aria-pressed="false" disabled></button>
 </div>
-<p class="loading" id="loading" role="status">Preparazione dell’adesivo…</p>
+<p class="loading sr-only" id="loading" role="status">Caricamento dell’adesivo…</p>
 <button id="tear-handle" class="tear-handle" type="button" disabled aria-label="Strappa l’adesivo: trascina l’angolo verso destra" aria-describedby="gesture-help"><span class="sr-only">Strappa l’adesivo</span></button>
 <div class="tear-cue" id="tear-cue" aria-hidden="true"><span id="cue-text">Tira verso destra</span><svg viewBox="0 0 140 70" fill="none"><path d="M5 65C22 26 60 12 125 24M111 12L126 24L109 34"/></svg></div>
 <p class="sr-only" id="gesture-help">Usa il mouse o il dito. Da tastiera usa la freccia destra per strappare a piccoli passi, oppure Invio per completare il gesto. Se lasci a metà puoi riprendere dall’angolo.</p>

@@ -1,0 +1,9 @@
+/* Contatore di caricamento dell'intro (loader.js). Stesso blu della pagina d'ingresso: quando sparisce resta il fondo. */
+.intro-loader{position:fixed;inset:0;z-index:300;background:var(--imprint-entry);color:var(--imprint-accent);pointer-events:none;transition:opacity .4s ease .3s}
+.intro-loader-count{position:absolute;left:clamp(18px,2.4vw,40px);top:clamp(10px,2.2vw,34px);margin:0;font:700 clamp(4.75rem,10.5vw,12rem)/.86 ImprintTight,Arial,Helvetica,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;transition:transform .55s cubic-bezier(.65,0,.25,1),opacity .35s ease .15s;will-change:transform}
+.intro-loader-error{position:absolute;left:clamp(18px,2.4vw,40px);right:clamp(18px,2.4vw,40px);bottom:clamp(24px,5vh,60px);max-width:560px;margin:0;color:var(--imprint-white);font:400 1.0625rem/1.5 Arial,Helvetica,sans-serif}
+.intro-loader-out{opacity:0}
+.intro-loader-out .intro-loader-count{transform:translateY(-118%);opacity:0}
+/* finché l'adesivo non si è attaccato: niente maniglia, suggerimento e comandi */
+.stage:not([data-arrival=done]) .tear-cue,.stage:not([data-arrival=done]) .tear-handle,.stage:not([data-arrival=done]) .controls{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){.intro-loader,.intro-loader-count{transition:none}}

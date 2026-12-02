@@ -31,6 +31,10 @@
   var lastPeelState = 'attached';
   var gadgetSnapshotPending = false, gadgetSnapshotToken = 0;
   var settledHeroPainted = false;
+  // Arrivo: l'adesivo entra capovolto (si vede il retro bianco) e si stende sul fondo lungo una piega diagonale,
+  // fermandosi con l'angolo in alto a sinistra ancora sollevato. Solo dopo si può strappare.
+  var ARRIVAL_MS = 1650, arrival = 0, arrived = false, arrivalFrame = 0, focusAfterArrival = false;
+  var arrivalCanvas = document.createElement('canvas'), arrivalCtx = arrivalCanvas.getContext('2d');
   var layoutPanel=new window.ImprintLayoutPanel(new window.ImprintHeroLayout(gadgets,plate),stage,function(open,whole){
     if(!ready)return;
     if(open){endDrag();pause();committed=true;manualTear=1;peelProgress=0;peelCache=null;gadgetSnapshotToken++;gadgetSnapshotPending=false;window.scrollTo(0,0);setProgress(1);updatePeelControl();}
@@ -246,9 +250,13 @@
       }
     }
     front.ctx.putImageData(frontPixels, 0, 0); back.ctx.putImageData(backPixels, 0, 0);
+    var backside = surface(w, h, true);
+    backside.ctx.drawImage(intact.canvas, 0, 0);
+    backside.ctx.globalCompositeOperation = 'source-in';
+    backside.ctx.fillStyle = '#fbfaf3'; backside.ctx.fillRect(0, 0, w, h);
     return {
       width: w, height: h, seam: seam, meshHeight: meshHeight,
-      intact: intact.canvas, lower: lower.canvas,
+      intact: intact.canvas, lower: lower.canvas, backside: backside.canvas,
       front: makeShades(front.canvas), back: makeShades(back.canvas)
     };
   }
@@ -284,7 +292,7 @@
     plate.resize(layout);
     pageBook.resize(width, height, dpi, Math.round(Math.max(620, height * 1.35)));
     if (scrollUnlocked) setScrollRange(true);
-    [canvas, flapCanvas, heroFront].forEach(function (c) { c.width = Math.round(width * dpi); c.height = Math.round(height * dpi); });
+    [canvas, flapCanvas, heroFront, arrivalCanvas].forEach(function (c) { c.width = Math.round(width * dpi); c.height = Math.round(height * dpi); });
     render(progress);
   }
 
@@ -427,6 +435,62 @@
       ctx.quadraticCurveTo((flat.x + folded.x) / 2 - 2, flat.y - 2 - noise(k + 9) * 4, folded.x, folded.y); ctx.stroke();
     }
     ctx.restore();
+  }
+
+  // semipiano della piega: verso=+1 parte già attaccata (s >= c), -1 parte ancora sollevata (s < c)
+  function halfPlane(target, side, c) {
+    var d = Math.SQRT1_2, big = (layout.width + layout.height) * 3;
+    var qx = layout.left + d * c, qy = layout.top + d * c, ux = -d * big, uy = d * big, nx = d * big * side, ny = d * big * side;
+    target.beginPath(); target.moveTo(qx + ux, qy + uy); target.lineTo(qx - ux, qy - uy);
+    target.lineTo(qx - ux + nx, qy - uy + ny); target.lineTo(qx + ux + nx, qy + uy + ny); target.closePath();
+  }
+  function drawArrival(t) {
+    var L = layout.left, T = layout.top, W = graphics.width * layout.scale, H = graphics.height * layout.scale, d = Math.SQRT1_2;
+    var sMax = (W + H) * d, sEnd = (16 * layout.scale + layout.foldSize) * d;   // sEnd = la piega dell'angolo da tirare
+    var drop = outCubic(t / .26);                                               // entra dal basso a destra
+    var lay = clamp((t - .2) / .8); lay = 1 - Math.pow(1 - lay, 2.4);           // si stende, rallentando alla fine
+    var c = sMax + (sEnd - sMax) * lay;
+    var offX = (1 - drop) * W * .1, offY = (1 - drop) * H * .3;
+    // parte già attaccata: il fronte stampato
+    if (c < sMax) {
+      ctx.save(); halfPlane(ctx, 1, c); ctx.clip();
+      ctx.shadowColor = 'rgba(3,7,20,.38)'; ctx.shadowBlur = 7 * layout.scale; ctx.shadowOffsetY = 7 * layout.scale;
+      ctx.drawImage(graphics.intact, L, T, W, H); ctx.restore();
+    }
+    // parte sollevata: il retro, ribaltato oltre la piega, con l'ombra della curva vicino alla piega
+    var f = arrivalCtx, dpi = layout.dpi;
+    f.setTransform(1, 0, 0, 1, 0, 0); f.clearRect(0, 0, arrivalCanvas.width, arrivalCanvas.height);
+    f.setTransform(dpi, 0, 0, dpi, 0, 0); f.save();
+    var dq = (L + T) * d + c;                                                   // d·q, q = punto sulla piega
+    f.transform(0, -1, -1, 0, 2 * d * dq, 2 * d * dq);                          // riflessione rispetto alla piega (45°)
+    halfPlane(f, -1, c); f.clip();
+    f.drawImage(graphics.backside, L, T, W, H); f.restore();
+    var qx = L + d * c, qy = T + d * c, span = Math.max(40, Math.min(W, H) * .55);
+    var shade = f.createLinearGradient(qx, qy, qx + d * span, qy + d * span);
+    shade.addColorStop(0, 'rgba(70,82,98,.34)'); shade.addColorStop(.16, 'rgba(255,255,255,.05)');
+    shade.addColorStop(.42, 'rgba(255,255,255,0)'); shade.addColorStop(1, 'rgba(40,50,64,.10)');
+    f.globalCompositeOperation = 'source-atop'; f.fillStyle = shade; f.fillRect(0, 0, layout.width, layout.height);
+    f.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(drop * 1.6);
+    var lift = 1 - lay * .7;                                                    // più è sollevato, più l'ombra è lontana
+    ctx.shadowColor = 'rgba(3,7,20,' + (.28 + .12 * lift) + ')'; ctx.shadowBlur = (10 + 16 * lift) * layout.scale * dpi;
+    ctx.shadowOffsetX = 5 * lift * layout.scale * dpi; ctx.shadowOffsetY = (6 + 10 * lift) * layout.scale * dpi;
+    ctx.drawImage(arrivalCanvas, offX * dpi, offY * dpi); ctx.restore();
+  }
+  function startArrival() {
+    cancelAnimationFrame(arrivalFrame);
+    if (reducedMotion.matches) { finishArrival(); return; }
+    arrived = false; arrival = 0; stage.dataset.arrival = 'playing';
+    var start = 0;
+    arrivalFrame = requestAnimationFrame(function step(now) {
+      if (!start) start = now;
+      arrival = clamp((now - start) / ARRIVAL_MS); render(progress);
+      if (arrival < 1) arrivalFrame = requestAnimationFrame(step); else finishArrival();
+    });
+  }
+  function finishArrival() {
+    arrived = true; arrival = 1; stage.dataset.arrival = 'done'; render(progress); updateControls();
+    if (focusAfterArrival) { focusAfterArrival = false; handle.focus({ preventScroll: true }); }
   }
 
   function drawFoldedCorner() {
@@ -670,6 +734,7 @@
     ctx.setTransform(layout.dpi, 0, 0, layout.dpi, 0, 0);
     ctx.fillStyle = palette.entry; ctx.fillRect(0, 0, layout.width, layout.height);
     if (p >= .9999 && visiblePeel > .0001) { settledHeroPainted=false; renderPeel(visiblePeel); pageBook.render(window.scrollY, scrollUnlocked); return; }
+    if (!arrived && !committed) { drawArrival(arrival); pageBook.render(window.scrollY, false); return; }
     var core = clamp((tear - .08) / .73);
     var advancing = core - .011 * Math.sin(core * Math.PI * 12) * Math.sin(core * Math.PI);
     var tip = graphics.width * advancing;
@@ -687,7 +752,7 @@
     if (phase === 'complete' && !scrollUnlocked) {
       scrollUnlocked = true; setScrollRange(false); updatePeelControl();
     }
-    handle.disabled = !ready || committed;
+    handle.disabled = !ready || committed || !arrived;
     restartButton.disabled = phase !== 'complete';
     stage.dataset.interaction = committed ? (phase === 'complete' ? 'complete' : 'revealing') : dragging ? 'dragging' : manualTear > 0 ? 'partial' : 'waiting';
     stage.dataset.manualTear = String(Math.round(manualTear * 1000));
@@ -754,14 +819,14 @@
     gadgetSnapshotToken++; gadgetSnapshotPending = false; gadgets.reset(); plate.reset(); heroFront.hidden = true;
     cancelAnimationFrame(peelFrame); peelFrame = 0; scrollTrack.style.height = '';
     window.scrollTo(0, 0); updatePeelControl();
-    setProgress(0); handle.focus({ preventScroll: true });
+    setProgress(0); focusAfterArrival = true; startArrival();
   }
   restartButton.addEventListener('click', reset);
   soundButton.addEventListener('click', function () {
     soundEnabled = !soundEnabled; gadgets.setMuted(!soundEnabled); updateSoundControl(); if (soundEnabled) unlockPaperAudio();
   });
   handle.addEventListener('pointerdown', function (event) {
-    if (!ready || committed || (event.button !== undefined && event.button !== 0) || event.isPrimary === false) return;
+    if (!ready || !arrived || committed || (event.button !== undefined && event.button !== 0) || event.isPrimary === false) return;
     event.preventDefault(); unlockPaperAudio();
     dragging = true; activePointer = event.pointerId;
     dragStartX = event.clientX; dragStartTear = manualTear;
@@ -786,7 +851,7 @@
     if (dragging) { endDrag(); stopPaperAudio(); updateControls(); }
   });
   handle.addEventListener('keydown', function (event) {
-    if (!ready || committed) return;
+    if (!ready || !arrived || committed) return;
     if (event.key === 'ArrowRight') {
       event.preventDefault(); unlockPaperAudio(); setManualTear(manualTear + .08);
     } else if (event.key === 'Enter' || event.key === ' ') {
@@ -795,7 +860,7 @@
   });
   // Assistive technology can activate the semantic button without a pointer gesture.
   handle.addEventListener('click', function (event) {
-    if (event.detail === 0 && ready && !committed) { unlockPaperAudio(); committed = true; playCommitted(); }
+    if (event.detail === 0 && ready && arrived && !committed) { unlockPaperAudio(); committed = true; playCommitted(); }
   });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
@@ -823,10 +888,12 @@
     if (!ctx || !flapCtx) throw new Error('Canvas non disponibile');
     graphics = prepareGraphics(images[0], images[1]); ready = true;
     window.dispatchEvent(new CustomEvent('imprint-sticker-ready', { detail: { texture: graphics.intact } }));
-    resize(); setProgress(0); loadingLabel.hidden = true;
+    resize(); setProgress(0); loadingLabel.textContent = 'Adesivo pronto: strappalo dall’angolo in alto a sinistra.';
     updateControls(); updateSoundControl();layoutPanel.setReady();
+    (window.ImprintLoader ? window.ImprintLoader.finish() : Promise.resolve()).then(startArrival);
   }).catch(function (error) {
-    loadingLabel.textContent = 'Non riesco a preparare l’animazione. Prova ad aprire il file con Chrome o Edge.';
+    loadingLabel.textContent = 'Non riesco a preparare l’animazione. Prova ad aggiornare la pagina o ad aprirla con Chrome o Edge.';
+    if (window.ImprintLoader) window.ImprintLoader.fail(loadingLabel.textContent);
     stage.dataset.phase = 'error'; console.error(error);
   });
 })();

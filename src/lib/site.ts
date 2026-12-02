@@ -63,6 +63,7 @@ export const site = {
   palette,
   themeCss: generated.themeCss,
   bootScript,
+  loader: jsUrl('loader'),
   modelViewer: jsUrl('model-viewer'),
   scripts: SCRIPTS.map(jsUrl),
   platePoster: 'assets/model-frames/portatarga-poster.webp?v=' + generated.frameVersions.portatarga,
