@@ -46,45 +46,45 @@
   },
   "mobile": {
     "cervello": {
-      "x": 0,
-      "y": 0,
-      "size": 100,
-      "angle": -10,
-      "layer": 4
+      "x": 60,
+      "y": -5,
+      "size": 44,
+      "angle": 3,
+      "layer": 5
     },
     "borraccia": {
-      "x": 0,
-      "y": 0,
-      "size": 100,
-      "angle": -20,
+      "x": -6,
+      "y": -10,
+      "size": 64,
+      "angle": -16,
       "layer": 3
     },
     "notebook": {
-      "x": 0,
-      "y": 0,
-      "size": 100,
-      "angle": 13,
+      "x": 2,
+      "y": -6,
+      "size": 72,
+      "angle": 10,
       "layer": 2
     },
     "scatola": {
-      "x": 0,
-      "y": 0,
-      "size": 100,
+      "x": 4,
+      "y": -16,
+      "size": 56,
       "angle": 12,
-      "layer": 1
+      "layer": 3
     },
     "gatto": {
-      "x": 0,
-      "y": 0,
-      "size": 100,
-      "angle": -6,
+      "x": -63,
+      "y": -3,
+      "size": 52,
+      "angle": 6,
       "layer": 4
     },
     "portatarga": {
       "x": 0,
       "y": 0,
-      "size": 100,
-      "angle": -2,
+      "size": 108,
+      "angle": -4,
       "layer": 5
     }
   }

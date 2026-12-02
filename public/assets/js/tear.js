@@ -268,11 +268,12 @@
     var displayWidth = Math.min(width * .91, 1440, availableHeight * 1.85);
     var scale = displayWidth / graphics.width;
     var mobile = width < 600;
-    var centerY = Math.min(availableHeight * (mobile ? .59 : .70), availableHeight - graphics.height * scale * .5);
+    // telefono: il logo scende e i gadget hanno più spazio in altezza sopra di lui
+    var centerY = Math.min(availableHeight * (mobile ? .76 : .70), availableHeight - graphics.height * scale * .5);
     centerY = Math.max(graphics.height * scale * .5 + 24, centerY);
     var seamY = centerY + (graphics.meshHeight - graphics.height * .5 - 18) * scale;
     var productWidth = Math.min(width * .94, displayWidth * .96, (seamY - 40) * 2.5);
-    var productHeight = Math.min(productWidth * .50, Math.max(100, seamY - 36));
+    var productHeight = Math.min(productWidth * (mobile ? .72 : .50), Math.max(100, seamY - 36));
     var printSize = Math.min(displayWidth * (mobile ? .3 : .24), (seamY - 36) * .59);
     var productTop = seamY - productHeight;
     layout = {
