@@ -1,5 +1,16 @@
 ---
-// Ultimo foglio della pila: il footer del sito (da progettare). Resta vuoto ma deve esistere:
-// paper-pages.js usa questa superficie per l'ultimo strappo.
+// Ultimo foglio della pila (paper-pages.js lo usa per l'ultimo strappo): insegna neon "Fa'e press"
+// che si accende quando entra nello schermo (footer.js) e, sotto, "Lavori in corso".
+// Le immagini dell'insegna si rigenerano con tools/render-neon-footer.py (sfondo = colore "footer" della palette).
 ---
-<footer data-page="footer" id="footer" aria-label="Footer" aria-hidden="true" inert></footer>
+<footer data-page="footer" id="footer" aria-labelledby="footer-title" aria-hidden="true" inert>
+  <div class="footer-content">
+   <div class="footer-inner">
+    <div class="footer-neon" id="footer-neon" data-state="off">
+      <img class="footer-neon-off" src="assets/footer/neon-spento.webp" width="1600" height="1146" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false">
+      <img class="footer-neon-on" src="assets/footer/neon-acceso.webp" width="1600" height="1146" alt="Insegna al neon con la scritta Fa’e press e l’impronta di IMPRINT" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <p class="footer-status" id="footer-title"><span class="footer-dot" aria-hidden="true"></span>Lavori in corso</p>
+   </div>
+  </div>
+</footer>

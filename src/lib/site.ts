@@ -57,7 +57,7 @@ const jsUrl = (name: string) => {
 };
 // stesso ordine del prototipo: ognuno è un modulo autonomo (function(){...})()
 const SCRIPTS = ['model-fallback', 'paper-pages', 'brain-framing', 'hero-gadgets', 'hero-plate', 'layout-panel',
-  'about-sticker', 'tear', 'about', 'catalog', 'tunnel', 'method', 'social'];
+  'about-sticker', 'tear', 'about', 'catalog', 'tunnel', 'method', 'social', 'footer'];
 
 export const site = {
   palette,

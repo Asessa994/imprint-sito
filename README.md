@@ -4,7 +4,7 @@ Questa cartella è il **sito vero**. La cartella `../tear-demo` è il prototipo 
 
 - **Astro 7** genera le pagine statiche (home, `/privacy`, `404`).
 - **Cloudflare Workers** ospita il sito come file statici (nessuna funzione lato server).
-- Il **footer** (ultimo foglio della home, `src/components/Footer.astro`) è vuoto: è da progettare.
+- Il **footer** (ultimo foglio della home, `src/components/Footer.astro`) mostra l’insegna neon “Fa’e press” che si accende quando arriva nello schermo, con sotto “Lavori in corso”. Le due immagini (accesa/spenta) si rigenerano con `tools/render-neon-footer.py` partendo da `../neon.blend`.
 - **Telefono e desktop**: ogni sezione ha regole dedicate per schermi stretti (≤ 600 px e ≤ 900 px); i gadget dell’intro hanno posizioni separate desktop/mobile.
 
 ## Comandi (dalla cartella `sito-astro`)
@@ -21,7 +21,7 @@ Questa cartella è il **sito vero**. La cartella `../tear-demo` è il prototipo 
 
 ## Da completare prima di andare online
 
-1. **Footer**: `src/components/Footer.astro` (dati di contatto pronti in `src/data/contatti.json`: WhatsApp, email, telefono, città, Partita IVA).
+1. **Footer**: per ora “Lavori in corso”. I dati di contatto sono pronti in `src/data/contatti.json` (WhatsApp, email, telefono, città, Partita IVA) se si vorranno aggiungere.
 2. **Privacy**: `src/pages/privacy.astro` è una bozza; le parti evidenziate in giallo vanno completate e fatte verificare.
 3. **Dominio**: quando lo avete, impostate la variabile di build `SITE_URL` (es. `https://www.imprint.it`) per link canonici e anteprime social.
 

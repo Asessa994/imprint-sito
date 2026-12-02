@@ -4,7 +4,7 @@
 .simple-page a{color:var(--imprint-brand);text-underline-offset:3px}
 
 /* pagine semplici (/privacy, 404): niente strappi, scorrimento normale */
-.simple-page{min-height:100svh;background:var(--imprint-footer);color:var(--imprint-footer-text)}
+.simple-page{min-height:100svh;background:var(--imprint-about);color:var(--imprint-about-text)}
 .simple-head{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1180px;margin:0 auto;padding:22px 44px 0;font:700 1rem/1.2 Arial,Helvetica,sans-serif}
 .simple-head img{display:block;width:64px;height:64px}
 .simple-text{max-width:760px;margin:0 auto;padding:clamp(40px,8svh,90px) 28px 80px;font:400 1.0625rem/1.65 Arial,Helvetica,sans-serif}

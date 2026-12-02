@@ -1,0 +1,17 @@
+/* Footer: insegna neon al centro su blu notte, "Lavori in corso" sotto. */
+/* il foglio è più alto dello schermo (serve allo strappo): il contenuto sta al centro dell'ultima schermata */
+.footer-content{min-height:var(--footer-height,100svh);display:flex;flex-direction:column;justify-content:flex-end;color:var(--imprint-footer-text);text-align:center}
+.footer-inner{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:clamp(4px,1.5vh,18px);padding:clamp(70px,10svh,120px) 24px clamp(40px,8svh,100px)}
+.footer-neon{position:relative;width:min(780px,92vw,calc((100svh - 260px) * 1.396));aspect-ratio:1600/1146;
+  /* bordi sfumati: il bagliore si fonde col fondo, nessuno stacco tra immagine e pagina */
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.footer-neon img{position:absolute;inset:0;display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.footer-neon-on{opacity:0}
+.footer-neon[data-state=on] .footer-neon-on{animation:footer-neon-accensione 1.7s linear forwards}
+@keyframes footer-neon-accensione{0%{opacity:0}6%{opacity:.85}9%{opacity:.05}17%{opacity:.95}21%{opacity:.2}30%{opacity:1}34%{opacity:.55}42%,100%{opacity:1}}
+.footer-status{display:inline-flex;align-items:center;gap:.42em;margin:0;font:500 clamp(1.75rem,4.4vw,3.75rem)/1.1 ImprintTight,Arial,Helvetica,sans-serif;letter-spacing:-.045em}
+.footer-dot{flex:none;width:.3em;height:.3em;border-radius:50%;background:#ffc83d;box-shadow:0 0 .55em #ffc83dcc;animation:footer-dot 1.8s ease-in-out infinite}
+@keyframes footer-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+/* telefono: l'immagine è più larga dello schermo (ai lati c'è solo bagliore), così i tubi occupano quasi tutta la larghezza */
+@media(max-width:600px){.footer-content{overflow-x:clip}.footer-inner{padding:70px 0 48px}.footer-neon{width:min(138vw,calc((100svh - 230px) * 1.396))}.footer-status{font-size:2.125rem;margin-top:-4vw}}
+@media(prefers-reduced-motion:reduce){.footer-neon-on{opacity:1}.footer-neon[data-state=on] .footer-neon-on{animation:none}.footer-dot{animation:none}}
