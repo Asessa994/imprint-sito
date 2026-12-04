@@ -2,7 +2,7 @@
    (stesse del menu: src/components/MenuVoci.astro, stili in menu.css), adesivi social in basso a destra. */
 /* il foglio è più alto dello schermo (serve allo strappo): il contenuto sta nell'ultima schermata */
 .footer-content{min-height:var(--footer-height,100svh);display:flex;flex-direction:column;justify-content:flex-end;color:var(--imprint-footer-text);overflow:clip}
-.footer-inner{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-rows:1fr auto;align-items:center;padding:clamp(100px,13svh,140px) clamp(20px,3.4vw,56px) clamp(22px,4svh,40px)}
+.footer-inner{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-rows:1fr auto auto;align-items:center;padding:clamp(100px,13svh,140px) clamp(20px,3.4vw,56px) clamp(22px,4svh,40px)}
 
 /* posto del globo: in basso a sinistra, grande e tagliato dal bordo (footer.js ci porta il globo vero) */
 .footer-globe{--g:min(56vw,96svh);position:absolute;left:calc(var(--g) * -.4);bottom:calc(var(--g) * -.12);width:var(--g);aspect-ratio:1;pointer-events:none}
@@ -36,6 +36,26 @@
 .footer-legal a{color:inherit;text-underline-offset:.2em}
 .footer-legal a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
 
+/* credito in fondo: "Progettato da Digitalmenteonline"; al passaggio dalla fine del nome spunta la paperella 3D del sito
+   (sale da dietro la riga) e poi fa "squeeze" ogni tanto. La paperella è la serie di 17 fotogrammi del modello paperella.glb
+   (assets/model-frames/paperella.webp, 6 colonne × 3 righe, 256×224 l'una, sfondo trasparente): si scarica solo quando il footer si avvicina.
+   Su touch non c'è il passaggio: spunta da sola quando si accende l'insegna. */
+.footer-credit{grid-column:2;grid-row:3;width:min(54vw,860px);margin:clamp(12px,2svh,20px) calc(clamp(24px,6vw,110px) - clamp(20px,3.4vw,56px)) 0 0;font:500 .8125rem/1.4 ImprintTight,Arial,Helvetica,sans-serif}
+.footer-credit-by,.footer-credit-name{opacity:.62;transition:opacity .25s,color .25s}
+.footer-credit-link{position:relative;display:inline-block;color:inherit;text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:.22em;transition:text-decoration-color .25s}
+.footer-credit-link:hover,.footer-credit-link:focus-visible{text-decoration-color:#ffd21f}
+.footer-credit-link:hover .footer-credit-name,.footer-credit-link:focus-visible .footer-credit-name{opacity:1;color:#ffd21f}
+.footer-credit-link:focus-visible{outline:3px solid #ffc83d;outline-offset:3px;border-radius:2px}
+/* finestra della paperella: il bordo basso (vicino alla riga del testo) la taglia mentre sale; il fotogramma ha margini vuoti, da qui i valori negativi */
+.footer-duck{position:absolute;left:100%;bottom:.3em;width:3.6em;height:2.7em;margin-left:-.55em;overflow:hidden;pointer-events:none}
+.footer-duck i{position:absolute;left:0;top:0;width:3.6em;height:3.15em;background:no-repeat 0 0/600% 300%;translate:0 105%;rotate:12deg;transform-origin:50% 86%;transition:translate .5s cubic-bezier(.3,1.6,.5,1),rotate .5s cubic-bezier(.3,1.6,.5,1)}
+.footer-inner:has(.footer-neon:not([data-state=off])) .footer-duck i,.footer-credit-link:hover .footer-duck i{background-image:url(/assets/model-frames/paperella.webp)}
+.footer-credit-link:hover .footer-duck i,.footer-credit-link:focus-visible .footer-duck i{translate:0 0;rotate:0deg;animation:footer-duck-squeeze 1.9s .45s step-end infinite}
+@keyframes footer-duck-squeeze{0%{background-position:0% 0%}2.11%{background-position:20% 0%}4.21%{background-position:40% 0%}6.32%{background-position:60% 0%}8.42%{background-position:80% 0%}10.53%{background-position:100% 0%}12.63%{background-position:0% 50%}14.74%{background-position:20% 50%}16.84%{background-position:40% 50%}18.95%{background-position:60% 50%}21.05%{background-position:80% 50%}23.16%{background-position:100% 50%}25.26%{background-position:0% 100%}27.37%{background-position:20% 100%}29.47%{background-position:40% 100%}31.58%{background-position:60% 100%}33.68%{background-position:80% 100%}35.79%,100%{background-position:0% 0%}}
+@media(hover:none){
+  .footer-inner:has(.footer-neon[data-state=lit]) .footer-duck i{translate:0 0;rotate:0deg;transition-delay:.4s;animation:footer-duck-squeeze 1.9s 1s step-end 2}
+}
+
 /* adesivi: bordo bianco spesso, un po' storti, si sollevano passando sopra */
 .footer-stickers{display:flex;gap:clamp(12px,1.4vw,20px);list-style:none;margin:0;padding:0}
 .footer-sticker{--r:-6deg;display:grid;place-items:center;width:clamp(58px,5.2vw,72px);aspect-ratio:1;border-radius:24%;border:5px solid #fff;box-shadow:0 2px 0 #d8dde3,0 10px 18px #00000059;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s}
@@ -57,7 +77,7 @@
 
 /* tablet: voci più larghe, globo più piccolo */
 @media(max-width:1100px){
-  .footer-nav,.footer-bottom{width:min(62vw,860px)}
+  .footer-nav,.footer-bottom,.footer-credit{width:min(62vw,860px)}
   .footer-globe{--g:min(56vw,78svh);left:calc(var(--g) * -.46);bottom:auto;top:calc(50% - var(--g) * .55)}
 }
 /* telefono: globo in alto a sinistra tagliato, insegna dietro, poi voci, adesivi e riga legale */
@@ -65,8 +85,9 @@
   .footer-inner{display:flex;flex-direction:column;align-items:stretch;padding:84px 20px 24px}
   .footer-globe{--g:78vw;position:absolute;top:76px;left:calc(var(--g) * -.36);bottom:auto}
   .footer-neon{left:64%;top:calc(76px + 39vw);width:132vw}
-  .footer-nav,.footer-bottom{width:auto;margin-right:0}
+  .footer-nav,.footer-bottom,.footer-credit{width:auto;margin-right:0}
+  .footer-credit{margin-top:16px}
   .footer-nav{margin-top:calc(78vw - 4px)}
   .footer-bottom{flex-direction:column-reverse;align-items:flex-start;gap:18px;padding-top:20px}
 }
-@media(prefers-reduced-motion:reduce){.footer-neon-on{opacity:1}.footer-neon[data-state=on] .footer-neon-on{animation:none!important}.footer-sticker{transition:none}}
+@media(prefers-reduced-motion:reduce){.footer-neon-on{opacity:1}.footer-neon[data-state=on] .footer-neon-on{animation:none!important}.footer-sticker{transition:none}.footer-duck i{transition:none!important;animation:none!important}}
