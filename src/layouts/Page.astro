@@ -1,0 +1,44 @@
+---
+// Pagine interne con la barra e il menu della home (es. /prova-il-tuo-logo).
+// Ogni pagina importa i suoi stili e passa i suoi script in "scripts" (nomi dei file in public/assets/js, senza .js).
+import { site } from '../lib/site';
+import Menu from '../components/Menu.astro';
+import '../styles/fonts.css';
+import '../styles/menu.css';
+
+interface Props { title: string; description: string; scripts?: string[]; pageClass?: string }
+const { title, description, scripts = [], pageClass = '' } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL('/og-imprint.jpg', Astro.site).href : '/og-imprint.jpg';
+---
+<!doctype html>
+<html lang="it" class="inner-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content={site.palette.brand}>
+<title>{title}</title>
+<meta name="description" content={description}>
+{canonical && <link rel="canonical" href={canonical}>}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="IMPRINT">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<style is:inline set:html={site.themeCss + '*{box-sizing:border-box}html,body{margin:0}button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:disabled{cursor:default}'}></style>
+<Fragment set:html={site.transitionHead} />
+</head>
+<body class={pageClass}>
+<Menu pagina />
+<slot />
+<script is:inline set:html={site.bootScript}></script>
+<script is:inline src={site.modelViewer}></script>
+<script is:inline src={site.js('menu')}></script>
+{scripts.map((name) => <script is:inline src={site.js(name)}></script>)}
+<script is:inline src={site.js('transizioni')}></script>
+</body>
+</html>

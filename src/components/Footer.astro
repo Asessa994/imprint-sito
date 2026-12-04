@@ -1,16 +1,44 @@
 ---
-// Ultimo foglio della pila (paper-pages.js lo usa per l'ultimo strappo): insegna neon "Fa'e press"
-// che si accende quando entra nello schermo (footer.js) e, sotto, "Lavori in corso".
-// Le immagini dell'insegna si rigenerano con tools/render-neon-footer.py (sfondo = colore "footer" della palette).
+// Ultimo foglio della pila (paper-pages.js lo usa per l'ultimo strappo).
+// - a sinistra il globo di "Dove siamo": scorrendo verso la fine si stacca dalla sua pagina, gira su se stesso,
+//   si ingrandisce e si posa qui (footer.js) girato sulla sede, in parte fuori dal bordo;
+// - dietro a tutto, grande come uno sfondo, l'insegna neon "Fa'e press": si accende entrando e ogni tanto sfarfalla;
+// - a destra le voci del menu, identiche a quelle del menu (MenuVoci.astro), e in basso gli adesivi social.
+// Le immagini dell'insegna (tubi LED flex su plexiglas, stile del modello CC0 "Neon Sign Cherry" di plaggy.net)
+// si rigenerano con tools/render-neon-led.py (sfondo = colore "footer" della palette).
+import { site } from '../lib/site';
+import MenuVoci from './MenuVoci.astro';
+const { menu, social } = site;
+const year = new Date().getFullYear();
+// WhatsApp: senza numero in src/data/contatti.json l'adesivo porta alla pagina Contattaci
+const whatsapp = site.whatsappUrl || menu.contattaci;
 ---
 <footer data-page="footer" id="footer" aria-labelledby="footer-title" aria-hidden="true" inert>
   <div class="footer-content">
    <div class="footer-inner">
+    <h2 class="sr-only" id="footer-title">IMPRINT: menu e contatti</h2>
+    <div class="footer-globe" id="footer-globe" aria-hidden="true"></div>
     <div class="footer-neon" id="footer-neon" data-state="off">
       <img class="footer-neon-off" src="assets/footer/neon-spento.webp" width="1600" height="1146" alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false">
       <img class="footer-neon-on" src="assets/footer/neon-acceso.webp" width="1600" height="1146" alt="Insegna al neon con la scritta Fa’e press e l’impronta di IMPRINT" loading="lazy" decoding="async" draggable="false">
     </div>
-    <p class="footer-status" id="footer-title"><span class="footer-dot" aria-hidden="true"></span>Lavori in corso</p>
+    <nav class="footer-nav" aria-label="Menu nel footer">
+      <MenuVoci />
+    </nav>
+    <div class="footer-bottom">
+      <p class="footer-legal">© IMPRINT {year}<span aria-hidden="true"> · </span>Nocera Inferiore<span aria-hidden="true"> · </span><a href="/privacy">Privacy</a></p>
+      <ul class="footer-stickers">
+        <li><a class="footer-sticker footer-sticker-ig" href={social.instagram} target="_blank" rel="noopener" aria-label="Instagram di IMPRINT">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="9" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="24" cy="24" r="7" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="32.5" cy="15.5" r="2.4" fill="#fff"/></svg>
+        </a></li>
+        <li><a class="footer-sticker footer-sticker-tt" href={social.tiktok} target="_blank" rel="noopener" aria-label="TikTok di IMPRINT">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 10v18.5a6.5 6.5 0 1 1-6.5-6.5" fill="none" stroke="#25f4ee" stroke-width="4" stroke-linecap="round" transform="translate(-1.6 -1.2)"/><path d="M27 10v18.5a6.5 6.5 0 1 1-6.5-6.5" fill="none" stroke="#fe2c55" stroke-width="4" stroke-linecap="round" transform="translate(1.6 1.2)"/><path d="M27 10v18.5a6.5 6.5 0 1 1-6.5-6.5M27 10c.6 4.4 3.6 7.4 8 7.8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        </a></li>
+        <li><a class="footer-sticker footer-sticker-wa" href={whatsapp} target={site.whatsappUrl ? '_blank' : undefined} rel={site.whatsappUrl ? 'noopener' : undefined} aria-label="Scrivici su WhatsApp">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 9.5a14.5 14.5 0 0 0-12.6 21.7L9.5 38.5l7.5-1.9A14.5 14.5 0 1 0 24 9.5Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><path d="M18.6 17.6c.4-.9 1.3-.9 1.8-.1l1.4 2.6c.3.6.1 1.2-.4 1.7l-.8.8c.9 2 2.6 3.7 4.6 4.6l.8-.8c.5-.5 1.1-.7 1.7-.4l2.6 1.4c.8.5.8 1.4-.1 1.8-1.5.8-3.3.9-5.3-.1a13.6 13.6 0 0 1-6.2-6.2c-1-2-.9-3.8-.1-5.3Z" fill="#fff"/></svg>
+        </a></li>
+      </ul>
+    </div>
    </div>
   </div>
 </footer>

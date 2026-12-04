@@ -1,0 +1,10 @@
+{
+  "_nota": "Voci del menu in ordine. pagina = indirizzo della pagina (le pagine sono ancora da fare); modello = file in public/assets/models (senza .glb) che spunta passando il mouse; anteprima = immagine mostrata finché il modello carica; animazione = nome dell'animazione del modello da far partire (vuoto: il modello gira piano). 'contattaci' è il link del pulsante in alto.",
+  "contattaci": "/contattaci",
+  "voci": [
+    { "titolo": "Chi siamo", "pagina": "/chi-siamo", "modello": "cervello", "anteprima": "assets/social/previews/cervello-social.webp", "inquadratura": "0deg 84deg auto", "campo": "30deg", "animazione": "Fulmini" },
+    { "titolo": "Come lavoriamo", "pagina": "/come-lavoriamo", "modello": "notebook", "anteprima": "assets/catalog/previews/notebook.webp", "inquadratura": "-22deg 80deg auto", "campo": "30deg", "animazione": "" },
+    { "titolo": "Prova il tuo logo", "pagina": "/prova-il-tuo-logo", "modello": "maglia", "anteprima": "assets/catalog/previews/maglia.webp", "inquadratura": "-12deg 80deg auto", "campo": "28deg", "animazione": "" },
+    { "titolo": "Contattaci", "pagina": "/contattaci", "modello": "paperella", "anteprima": "assets/social/previews/paperella.webp", "inquadratura": "35deg 72deg auto", "campo": "32deg", "animazione": "Squish" }
+  ]
+}

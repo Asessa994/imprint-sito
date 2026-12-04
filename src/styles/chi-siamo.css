@@ -1,0 +1,99 @@
+/* Pagina "Chi siamo" (src/pages/chi-siamo.astro, public/assets/js/chi-siamo.js): poster bianco e blu del brand. */
+.cs-body{background:var(--imprint-about);color:var(--imprint-about-text);font-family:ImprintTight,Arial,Helvetica,sans-serif}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cs{overflow-x:clip}
+.cs section{position:relative}
+
+/* ---------- 1. apertura ---------- */
+.cs-hero{display:flex;flex-direction:column;align-items:center;padding:clamp(230px,30svh,300px) clamp(20px,4vw,64px) clamp(150px,20svh,220px);background:var(--imprint-about)}
+.cs-title-wrap{position:relative;isolation:isolate}
+.cs-title{position:relative;z-index:1;margin:0;color:var(--imprint-brand);font-size:clamp(4.2rem,14.2vw,15rem);font-weight:600;line-height:.84;letter-spacing:-.065em;text-align:center}
+.cs-line{display:block}
+.cs-line+.cs-line{padding-left:.9em}
+/* i volti stanno dietro alle lettere e ne spuntano fuori; la scritta resta sopra e leggibile */
+.cs-face{--r:0deg;position:absolute;z-index:0;margin:0;width:clamp(180px,21vw,340px);outline:none;transform:rotate(var(--r));transform-origin:50% 90%;transition:transform .45s cubic-bezier(.3,1.5,.5,1),filter .45s;filter:drop-shadow(0 10px 10px #00213a33);cursor:pointer;-webkit-tap-highlight-color:transparent;animation:cs-emerge 1s cubic-bezier(.2,.9,.3,1.1) calc(.35s + var(--d,0s)) backwards}
+.cs-face img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+.cs-face-sinistra{--r:-9deg;left:-3%;top:-56%}
+.cs-face-destra{--r:8deg;right:-5%;top:-12%}
+@keyframes cs-emerge{from{opacity:0;transform:translateY(42%) rotate(calc(var(--r) * .3)) scale(.8)}to{opacity:1;transform:rotate(var(--r))}}
+.cs-face:hover,.cs-face:focus-visible,.cs-face[data-lift=true]{transform:translateY(-12px) rotate(calc(var(--r) * .6)) scale(1.035);filter:drop-shadow(0 26px 22px #00213a40)}
+.cs-face:focus-visible .cs-name{outline:3px solid #ffc83d;outline-offset:3px}
+/* etichette coi nomi: piccoli adesivi blu col bordo bianco */
+.cs-name{position:absolute;padding:.42em .95em .48em;border:4px solid #fff;border-radius:999px;background:var(--imprint-brand);color:#fff;font-size:clamp(.95rem,1.3vw,1.25rem);font-weight:700;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 6px 14px #00213a38}
+.cs-face-sinistra .cs-name{left:-2%;top:9%;transform:rotate(-7deg)}
+.cs-face-destra .cs-name{right:-4%;top:6%;transform:rotate(6deg)}
+.cs-intro{max-width:34em;margin:clamp(48px,7svh,80px) 0 0;color:var(--imprint-about-text);font-size:clamp(1.2rem,1.9vw,1.85rem);font-weight:500;line-height:1.32;letter-spacing:-.025em;text-align:center}
+.cs-intro span{display:block}
+.cs-intro span:first-child{font-weight:700;color:var(--imprint-brand)}
+
+/* ---------- 2. laboratorio ---------- */
+.cs-lab{background:var(--imprint-brand);color:#fff;padding:clamp(150px,20svh,220px) clamp(20px,4vw,64px) clamp(110px,14svh,160px)}
+.cs-collage{position:relative;max-width:1240px;height:clamp(600px,54vw,760px);margin:0 auto}
+.cs-photo{--fold:34px;--r:0deg;position:absolute;margin:0;aspect-ratio:var(--ratio);transform:rotate(var(--r));filter:drop-shadow(0 3px 2px #00213a40) drop-shadow(0 18px 18px #00213a45)}
+.cs-photo-protagonista{--r:-2.5deg;left:3%;top:4%;width:56%;z-index:2}
+.cs-photo-dettaglio{--r:6deg;left:56%;top:0;width:22%;z-index:3}
+.cs-photo-prodotto{--r:-5deg;left:73%;top:33%;width:21%;z-index:2}
+/* cornice bianca: il risvolto in basso a destra è un ritaglio pulito con il lembo disegnato sopra (niente triangoli scuri) */
+.cs-photo-paper{position:absolute;inset:0;padding:clamp(6px,.7vw,10px);background:#fff;border-radius:16px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--fold)),calc(100% - var(--fold)) 100%,0 100%)}
+.cs-photo-paper img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.cs-photo-fold{position:absolute;right:0;bottom:0;width:calc(var(--fold) + 1px);height:calc(var(--fold) + 1px);overflow:visible;pointer-events:none}
+/* riquadro da sostituire con la foto vera */
+.cs-photo-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;height:100%;border-radius:10px;background:repeating-linear-gradient(-45deg,#e9f1f8 0 14px,#f3f7fb 14px 28px);color:var(--imprint-deep);font-size:clamp(1rem,1.5vw,1.35rem);font-weight:600;text-align:center;padding:1em}
+.cs-photo-empty svg{width:clamp(40px,4.5vw,64px);height:auto;color:var(--imprint-brand)}
+.cs-phrase{position:absolute;left:4%;top:clamp(460px,44vw,620px);width:min(52%,640px);margin:0;font-size:clamp(1.9rem,3.3vw,3.4rem);font-weight:600;line-height:1.06;letter-spacing:-.045em}
+
+/* entrata durante lo scroll: dal basso verso l'alto, poco (solo con JavaScript attivo) */
+.cs-js [data-reveal]{opacity:0;translate:0 46px;transition:opacity .7s calc(var(--i,0) * .12s),translate 1s cubic-bezier(.2,.9,.3,1) calc(var(--i,0) * .12s)}
+.cs-js [data-reveal].is-in{opacity:1;translate:0 0}
+
+/* ---------- 3. chiusura ---------- */
+.cs-end{background:var(--imprint-about);padding:clamp(170px,22svh,240px) clamp(20px,4vw,64px) clamp(110px,16svh,180px)}
+.cs-end-inner{display:flex;align-items:center;justify-content:center;gap:clamp(28px,6vw,110px);flex-wrap:wrap}
+.cs-stamp{width:clamp(190px,22vw,300px);aspect-ratio:1;transform:rotate(-9deg)}
+.cs-stamp svg{display:block;width:100%;height:100%;overflow:visible;mix-blend-mode:multiply}
+/* timbro: arriva dall'alto, preme sulla carta, un piccolo rimbalzo e resta */
+.cs-js .cs-stamp[data-reveal]{opacity:0;translate:none;transform:rotate(-20deg) scale(1.55);transition:none}
+.cs-js .cs-stamp[data-reveal].is-in{animation:cs-stamp .75s cubic-bezier(.3,0,.4,1) forwards}
+@keyframes cs-stamp{0%{opacity:0;transform:rotate(-20deg) scale(1.55)}55%{opacity:.95;transform:rotate(-9deg) scale(.93)}72%{transform:rotate(-9deg) scale(1.02)}100%{opacity:1;transform:rotate(-9deg) scale(1)}}
+/* adesivo blu cliccabile con il risvolto */
+.cs-cta{--fold:30px;--r:-3deg;position:relative;display:inline-block;transform:rotate(var(--r));text-decoration:none;filter:drop-shadow(0 3px 2px #00213a33) drop-shadow(0 16px 16px #00213a33);transition:transform .4s cubic-bezier(.3,1.5,.5,1),filter .4s;-webkit-tap-highlight-color:transparent}
+.cs-cta span{display:block;padding:.7em 1.25em .78em;border:6px solid #fff;border-radius:22px;background:var(--imprint-brand);color:#fff;font-size:clamp(1.8rem,3.4vw,3.3rem);font-weight:700;letter-spacing:-.045em;line-height:1;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--fold)),calc(100% - var(--fold)) 100%,0 100%)}
+.cs-cta .cs-photo-fold{width:calc(var(--fold) + 1px);height:calc(var(--fold) + 1px)}
+.cs-cta:hover,.cs-cta:focus-visible{transform:translateY(-8px) rotate(0deg) scale(1.03);filter:drop-shadow(0 4px 3px #00213a33) drop-shadow(0 26px 22px #00213a40)}
+.cs-cta:focus-visible{outline:none}
+.cs-cta:focus-visible span{outline:4px solid #ffc83d;outline-offset:4px}
+.cs-js .cs-cta[data-reveal]{transition:opacity .7s .24s,translate 1s cubic-bezier(.2,.9,.3,1) .24s,transform .4s cubic-bezier(.3,1.5,.5,1),filter .4s}
+
+/* ---------- tablet ---------- */
+@media(max-width:980px){
+  .cs-collage{height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:0 4%}
+  .cs-photo{position:relative;left:auto;top:auto}
+  .cs-photo-protagonista{width:92%}
+  .cs-photo-dettaglio{width:40%;margin-top:-6%;margin-left:6%}
+  .cs-photo-prodotto{width:38%;margin-top:4%}
+  .cs-phrase{position:relative;left:auto;top:auto;width:100%;margin-top:56px;text-align:center}
+}
+/* ---------- telefono: volti sopra la scritta, mai tagliati ---------- */
+@media(max-width:700px){
+  .cs-hero{padding:clamp(250px,64vw,300px) 16px 110px}
+  .cs-title{font-size:clamp(3.4rem,16.5vw,6.4rem)}
+  .cs-line+.cs-line{padding-left:.5em}
+  .cs-face{width:clamp(130px,38vw,190px)}
+  .cs-face-sinistra{left:2%;top:-128%}
+  .cs-face-destra{right:2%;top:-120%}
+  .cs-name{border-width:3px;font-size:.9rem}
+  .cs-face-sinistra .cs-name{left:-6%;top:-2%}
+  .cs-face-destra .cs-name{right:-6%;top:-2%}
+  .cs-lab{padding:120px 16px 120px}
+  .cs-photo{--fold:24px}
+  .cs-photo-paper{border-radius:12px}
+  .cs-end{padding:150px 20px 100px}
+  .cs-end-inner{flex-direction:column}
+  .cs-cta{--fold:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cs-face{animation:none;transition:none}
+  .cs-js [data-reveal],.cs-js .cs-stamp[data-reveal]{opacity:1;translate:none;transition:none;animation:none}
+  .cs-js .cs-stamp[data-reveal]{transform:rotate(-9deg)}
+  .cs-cta{transition:none}
+}

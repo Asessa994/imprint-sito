@@ -1,0 +1,16 @@
+{
+  "_nota": "Pagina /chi-siamo. Volti: Francesco = fondatore-1 (occhiali Wayfarer), Enrico = fondatore-2 (occhiali squadrati), confermato dal cliente il 4 dicembre. Foto del laboratorio: 'src' vuoto = riquadro segnaposto con la scritta 'segnaposto'. Per sostituire una foto: metterla in public/assets/chi-siamo/ (lato lungo almeno 1600 px per la protagonista, 1000 px per le altre), scrivere qui il percorso e le misure (larghezza/altezza in pixel).",
+  "titolo": ["Ci mettiamo", "la faccia."],
+  "testo": ["Siamo Francesco ed Enrico, quelli di Imprint.", "A Nocera Inferiore trasformiamo le tue idee in stampe, gadget e packaging personalizzati."],
+  "volti": [
+    { "nome": "Francesco", "src": "assets/chi-siamo/francesco.webp", "larghezza": 760, "altezza": 842 },
+    { "nome": "Enrico", "src": "assets/chi-siamo/enrico.webp", "larghezza": 760, "altezza": 832 }
+  ],
+  "frase": "Le idee partono da una chiacchierata. Poi ci mettiamo al lavoro.",
+  "foto": [
+    { "ruolo": "protagonista", "src": "", "larghezza": 1600, "altezza": 1200, "alt": "Francesco ed Enrico al lavoro nel laboratorio", "segnaposto": "Qui la foto di Francesco ed Enrico al lavoro" },
+    { "ruolo": "dettaglio", "src": "assets/social/photos/adesivi.webp", "larghezza": 309, "altezza": 414, "alt": "Adesivi personalizzati appena stampati", "segnaposto": "Qui un dettaglio della stampa" },
+    { "ruolo": "prodotto", "src": "assets/social/photos/packaging.webp", "larghezza": 305, "altezza": 414, "alt": "Una confezione personalizzata finita", "segnaposto": "Qui un prodotto finito" }
+  ],
+  "invito": "Raccontaci la tua idea."
+}

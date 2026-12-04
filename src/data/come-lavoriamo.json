@@ -1,0 +1,54 @@
+{
+  "_nota": "Pagina /come-lavoriamo. Sequenza della scatola (pacchetto 'IMPRINT — dal disegno al 3D', Blender 24 fps): fotogrammi WebP 960×720 in public/assets/come-lavoriamo/frames/001.webp … 168.webp, poster = prodotto finito. Fotogramma mostrato = 1 + round(progresso × 167), progresso 0–1 sul tratto dello scroll dedicato. 'passaggi' = didascalie per intervallo di fotogrammi. 'schermate' = quanto è lungo il racconto, in altezze dello schermo (più alto = animazione più lenta). Apertura: banco di lavoro visto dall'alto (bozza = fotogramma 030 della scatola, foto = social/photos, campioni = colori della palette); 'appunti' = testi dei post-it e della lista (i primi 'fatti' sono spuntati).",
+  "titolo": [
+    "Ok,",
+    "facciamolo."
+  ],
+  "frase": "Dalla prima chiacchierata al pacco pronto.",
+  "sequenza": {
+    "cartella": "assets/come-lavoriamo/frames/",
+    "fotogrammi": 168,
+    "larghezza": 960,
+    "altezza": 720,
+    "poster": "assets/come-lavoriamo/poster.webp"
+  },
+  "schermate": 4,
+  "passaggi": [
+    {
+      "da": 1,
+      "a": 37,
+      "testo": "Si disegna."
+    },
+    {
+      "da": 38,
+      "a": 102,
+      "testo": "Prende forma."
+    },
+    {
+      "da": 103,
+      "a": 129,
+      "testo": "Si personalizza."
+    },
+    {
+      "da": 130,
+      "a": 168,
+      "testo": "Eccola qui."
+    }
+  ],
+  "invito": "Raccontaci la tua idea.",
+  "etichetta": "Come lavoriamo",
+  "appunti": {
+    "postit": [
+      "Logo più grande?",
+      "Blu IMPRINT, non azzurro!"
+    ],
+    "lista": [
+      "Idea",
+      "Bozza",
+      "Campioni",
+      "Stampa",
+      "Pacco pronto"
+    ],
+    "fatti": 3
+  }
+}

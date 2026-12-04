@@ -1,0 +1,92 @@
+---
+// Pagina "Chi siamo": un grande poster di Francesco ed Enrico.
+// 1. bianco: "Ci mettiamo la faccia." con i due volti adesivi che spuntano da dietro le lettere;
+// 2. blu (dopo uno strappo di carta): collage di tre foto adesive e una sola frase;
+// 3. bianco (altro strappo): impronta IMPRINT che si stampa come un timbro + adesivo blu "Raccontaci la tua idea."
+// Testi, volti e foto: src/data/chi-siamo.json. Stili: src/styles/chi-siamo.css. Animazioni: public/assets/js/chi-siamo.js; strappi di carta: strappi.js + src/styles/strappi.css.
+import Page from '../layouts/Page.astro';
+import { site } from '../lib/site';
+import dati from '../data/chi-siamo.json';
+import '../styles/strappi.css';
+import '../styles/chi-siamo.css';
+const lati = ['sinistra', 'destra'];
+// risvolto d'angolo delle foto: stesso disegno delle foto della sezione Social (niente ombre scure sul raccordo)
+const fold = (id: string) => `<svg class="cs-photo-fold" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cs-fold-${id}" x1="13" y1="13" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".86" stop-color="#e1e9f0"/><stop offset="1" stop-color="#f8fbff"/></linearGradient><linearGradient id="cs-fold-shadow-${id}" x1="5" y1="5" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#003954" stop-opacity="0"/><stop offset="1" stop-color="#003954" stop-opacity=".22"/></linearGradient></defs><path d="M0 64C-4 42 -5 22 10 10C25 -2 48 -3 64 0C47 6 27 3 14 15C2 28 5 46 0 64Z" fill="url(#cs-fold-shadow-${id})"/><path d="M64 0L0 64C5 46 2 28 14 15C27 3 47 6 64 0Z" fill="url(#cs-fold-${id})"/><path d="M0 64C5 46 2 28 14 15C27 3 47 6 64 0" fill="none" stroke="#cfdae3" stroke-opacity=".65" stroke-width=".7"/><path d="M63.6 .4L.4 63.6" fill="none" stroke="#ffffff" stroke-width="1.2"/></svg>`;
+---
+<Page title="Chi siamo — IMPRINT" description="Siamo Francesco ed Enrico, quelli di Imprint: a Nocera Inferiore trasformiamo le tue idee in stampe, gadget e packaging personalizzati." scripts={['strappi', 'chi-siamo']} pageClass="cs-body">
+  <main id="page-main" class="cs">
+
+    <!-- 1. APERTURA -->
+    <section class="cs-hero" data-tone="light" aria-labelledby="cs-title">
+      <div class="cs-title-wrap">
+        {dati.volti.map((v, i) => (
+          <figure class={`cs-face cs-face-${lati[i]}`} tabindex="0" aria-label={v.nome} style={`--d:${i * .16}s`}>
+            <img src={'/' + v.src} width={v.larghezza} height={v.altezza} alt={`Il volto di ${v.nome}`} decoding="async" fetchpriority={i ? 'auto' : 'high'} draggable="false">
+            <figcaption class="cs-name">{v.nome}</figcaption>
+          </figure>
+        ))}
+        <h1 class="cs-title" id="cs-title">{dati.titolo.map((riga) => <span class="cs-line">{riga}</span>)}</h1>
+      </div>
+      <p class="cs-intro">{dati.testo.map((riga) => <span>{riga}</span>)}</p>
+    </section>
+
+    <!-- 2. IL LABORATORIO -->
+    <section class="cs-lab" data-tone="dark" aria-labelledby="cs-lab-title">
+      <div class="carta-strappo" data-from="#ffffff" data-seed="7" data-angle="1.4" aria-hidden="true"><canvas></canvas></div>
+      <h2 class="sr-only" id="cs-lab-title">Il laboratorio</h2>
+      <div class="cs-collage">
+        {dati.foto.map((f, i) => (
+          <figure class={`cs-photo cs-photo-${f.ruolo}`} style={`--ratio:${f.larghezza}/${f.altezza};--i:${i}`} data-reveal>
+            <div class="cs-photo-paper">
+              {f.src
+                ? <img src={'/' + f.src} width={f.larghezza} height={f.altezza} alt={f.alt} loading="lazy" decoding="async">
+                : <div class="cs-photo-empty" role="img" aria-label={f.alt}>
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 15h7l3-5h12l3 5h7v22H8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="25" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+                    <span>{f.segnaposto}</span>
+                  </div>}
+            </div>
+            <Fragment set:html={fold(String(i))} />
+          </figure>
+        ))}
+        <p class="cs-phrase" data-reveal>{dati.frase}</p>
+      </div>
+    </section>
+
+    <!-- 3. CHIUSURA -->
+    <section class="cs-end" data-tone="light" aria-labelledby="cs-end-title">
+      <div class="carta-strappo" data-from={site.palette.brand} data-seed="23" data-angle="-1.2" aria-hidden="true"><canvas></canvas></div>
+      <h2 class="sr-only" id="cs-end-title">Raccontaci la tua idea</h2>
+      <div class="cs-end-inner">
+        <div class="cs-stamp" data-reveal aria-hidden="true">
+          <svg viewBox="0 0 260 260">
+            <defs>
+              <!-- inchiostro: bordi un po' mangiati e grana, come un timbro vero -->
+              <filter id="cs-ink" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="grain"/>
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+                <feTurbulence type="fractalNoise" baseFrequency=".055" numOctaves="2" seed="9" result="blotch"/>
+                <feColorMatrix in="blotch" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="holes"/>
+                <feComposite in="rough" in2="holes" operator="in"/>
+              </filter>
+              <path id="cs-ring" d="M130 130m-98 0a98 98 0 1 1 196 0a98 98 0 1 1 -196 0"/>
+            </defs>
+            <g filter="url(#cs-ink)" fill="none" stroke="var(--imprint-brand)">
+              <circle cx="130" cy="130" r="122" stroke-width="5"/>
+              <circle cx="130" cy="130" r="80" stroke-width="2.5"/>
+              <text fill="var(--imprint-brand)" stroke="none" font-size="18" font-weight="700" letter-spacing="3" font-family="ImprintTight, Arial, sans-serif"><textPath href="#cs-ring">IMPRINT · CREATE YOUR IDENTITY · NOCERA ·</textPath></text>
+              <g transform="translate(78 69) scale(.52)" stroke-width="13" stroke-linecap="round">
+                <path d="M42 27 C77 7 122 7 158 27"/><path d="M15 80 C53 23 142 21 184 80"/>
+                <path d="M29 174 C4 111 41 59 96 59 C148 56 178 97 179 136 C181 165 145 177 130 152 C123 142 128 122 111 117 C89 108 72 123 74 145 C78 177 94 197 125 206"/>
+                <path d="M77 207 C38 169 36 111 75 89 C113 67 154 96 155 135"/><path d="M100 139 C104 173 128 190 157 185"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <a class="cs-cta" href={site.menu.contattaci} data-reveal>
+          <span>{dati.invito}</span>
+          <Fragment set:html={fold('cta')} />
+        </a>
+      </div>
+    </section>
+  </main>
+</Page>

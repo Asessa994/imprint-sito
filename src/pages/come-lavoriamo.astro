@@ -1,0 +1,76 @@
+---
+// Pagina "Come lavoriamo": apertura con un banco di lavoro visto dall'alto ("Ok, facciamolo."), poi la scatola IMPRINT passa dal disegno blu alla carta piegata fino alla stampa,
+// fotogramma per fotogramma seguendo lo scroll (public/assets/js/come-lavoriamo.js).
+// Il riquadro resta fermo (sticky) solo dentro .cl-story; finito il racconto scorre via con la pagina.
+// Testi, passaggi e fotogrammi: src/data/come-lavoriamo.json. Stili: src/styles/come-lavoriamo.css.
+import Page from '../layouts/Page.astro';
+import { site } from '../lib/site';
+import dati from '../data/come-lavoriamo.json';
+import '../styles/strappi.css';
+import '../styles/come-lavoriamo.css';
+const seq = dati.sequenza;
+---
+<Page title="Come lavoriamo — IMPRINT" description="Prima sul foglio. Poi tra le mani: dal disegno alla scatola stampata, il nostro modo di lavorare." scripts={['strappi', 'come-lavoriamo']} pageClass="cl-body">
+  <main id="page-main" class="cl">
+    <!-- apertura: banco di lavoro visto dall'alto (gli oggetti sono decorativi, il testo è quello vero) -->
+    <section class="cl-desk" data-tone="light" aria-labelledby="cl-title">
+      <div class="cl-desk-items" aria-hidden="true">
+        <figure class="cl-item cl-sketch" style="--d:.05s">
+          <img src="/assets/come-lavoriamo/frames/030.webp" width="960" height="720" alt="" decoding="async">
+          <span class="cl-tape cl-tape-a"></span><span class="cl-tape cl-tape-b"></span>
+        </figure>
+        <span class="cl-item cl-pencil" style="--d:.5s"><i></i></span>
+        <figure class="cl-item cl-snap cl-snap-a" style="--d:.2s"><img src="/assets/social/photos/adesivi.webp" width="309" height="414" alt="" decoding="async"></figure>
+        <figure class="cl-item cl-snap cl-snap-b" style="--d:.35s"><img src="/assets/social/photos/packaging.webp" width="305" height="414" alt="" decoding="async"></figure>
+        <figure class="cl-item cl-snap cl-snap-c" style="--d:.45s"><img src="/assets/social/photos/divise.webp" width="207" height="266" alt="" decoding="async"></figure>
+        <div class="cl-item cl-swatches" style="--d:.3s">
+          {[['#0072b1', 'Blu IMPRINT'], ['#004569', 'Blu notte'], ['#b8cce5', 'Azzurro'], ['#ffc83d', 'Giallo'], ['#ffffff', 'Bianco']].map(([c, n], i) => (
+            <span class="cl-swatch" style={`--c:${c};--k:${i}`}><b>{n}</b></span>
+          ))}
+        </div>
+        <div class="cl-item cl-note cl-note-a" style="--d:.25s"><p>{dati.appunti.postit[0]}</p></div>
+        <div class="cl-item cl-note cl-note-b" style="--d:.55s"><p>{dati.appunti.postit[1]}</p></div>
+        <div class="cl-item cl-card" style="--d:.4s">
+          <ul>{dati.appunti.lista.map((voce, i) => <li data-done={i < dati.appunti.fatti ? 'true' : 'false'}>{voce}</li>)}</ul>
+        </div>
+        <div class="cl-item cl-proof" style="--d:.6s"><img src="/assets/prova-logo/logo-imprint.webp" width="640" height="640" alt="" decoding="async"></div>
+      </div>
+      <div class="cl-desk-text">
+        <p class="cl-kicker">{dati.etichetta}</p>
+        <h1 class="cl-title" id="cl-title">{dati.titolo.map((riga) => <span>{riga}</span>)}</h1>
+        <p class="cl-lead">{dati.frase}</p>
+        <p class="cl-cue" aria-hidden="true"><svg viewBox="0 0 18 26" fill="none"><rect x="2" y="1" width="14" height="23" rx="7"/><path d="M9 6v5"/></svg>Scorri</p>
+      </div>
+    </section>
+
+    <!-- prima del disegno: con JavaScript attivo il poster non deve comparire nemmeno per un istante -->
+    <script is:inline>document.documentElement.classList.add('cl-js')</script>
+    <section class="cl-story" id="cl-story" data-tone="light" aria-label="Dal disegno alla scatola stampata" style={`--screens:${dati.schermate}`}
+             data-dir={'/' + seq.cartella} data-frames={seq.fotogrammi}>
+      <div class="cl-sticky">
+        <ol class="cl-steps">
+          {dati.passaggi.map((p, i) => (
+            <li class="cl-step" data-from={p.da} data-to={p.a} data-active={i === 0 ? 'true' : 'false'}>
+              <span class="cl-step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="cl-step-text">{p.testo}</span>
+            </li>
+          ))}
+        </ol>
+        <div class="cl-stage">
+          <!-- il poster (scatola finita) si vede senza JavaScript e con movimento ridotto; altrimenti disegna il canvas -->
+          <img class="cl-poster" src={'/' + seq.poster} width={seq.larghezza} height={seq.altezza} alt="La scatola IMPRINT finita, stampata con il logo e il punto esclamativo" decoding="async">
+          <canvas class="cl-canvas" width={seq.larghezza} height={seq.altezza} aria-hidden="true"></canvas>
+          <div class="cl-bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cl-end" data-tone="dark" aria-label="Raccontaci la tua idea">
+      <div class="carta-strappo" data-from="#ffffff" data-seed="41" data-angle="1.2" aria-hidden="true"><canvas></canvas></div>
+      <a class="cl-cta" href={site.menu.contattaci}>
+        <span>{dati.invito}</span>
+        <svg class="cl-cta-fold" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="cl-fold" x1="13" y1="13" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".86" stop-color="#e1e9f0"/><stop offset="1" stop-color="#f8fbff"/></linearGradient><linearGradient id="cl-fold-shadow" x1="5" y1="5" x2="28" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#003954" stop-opacity="0"/><stop offset="1" stop-color="#003954" stop-opacity=".22"/></linearGradient></defs><path d="M0 64C-4 42 -5 22 10 10C25 -2 48 -3 64 0C47 6 27 3 14 15C2 28 5 46 0 64Z" fill="url(#cl-fold-shadow)"/><path d="M64 0L0 64C5 46 2 28 14 15C27 3 47 6 64 0Z" fill="url(#cl-fold)"/><path d="M0 64C5 46 2 28 14 15C27 3 47 6 64 0" fill="none" stroke="#cfdae3" stroke-opacity=".65" stroke-width=".7"/></svg>
+      </a>
+    </section>
+  </main>
+</Page>

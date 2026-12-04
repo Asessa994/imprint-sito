@@ -1,0 +1,352 @@
+{
+  "_nota": "Pagina /prova-il-tuo-logo. Per ogni prodotto: nome, testo, colori (il primo è quello di partenza) e dove si stampa il logo. 'stampa' descrive la grafica dentro il modello: materiale = materiale del GLB con la grafica; texture = misure dell'immagine; centro e lato = area del logo in pixel della texture (lato = altezza dell'area); k = quanto è 'stretta' l'area in orizzontale (1 = pixel quadrati); fondo = true se la texture è anche il colore del prodotto (tazza, borraccia), false se è un adesivo trasparente (maglia). 'colore' = materiali da colorare direttamente; nei colori 'tinta' (facoltativa) è il valore che moltiplica una texture di stoffa (bianco = com'è), 'hex' è il pallino mostrato. Con un solo colore la scelta del colore non compare. 'larghezza' (facoltativa) = area di stampa più larga che alta (penna). 'animazione' = animazione del modello da far partire quando si sceglie il prodotto. 'anteprima' vuota = nessuna immagine mentre il modello carica. L'ordine dei prodotti è l'ordine del ventaglio da sinistra a destra: il più grande in mezzo (maglia), poi a scendere verso i lati (su telefono i tre centrali stanno nella fila in alto). 'dimensione' corregge quanto appare grande il modello nel ventaglio (1 = normale), perché ogni modello riempie da solo il suo spazio.",
+  "titolo": "Prodotti",
+  "invito": "Seleziona il prodotto che ti piace",
+  "prodotti": [
+    {
+      "id": "penna",
+      "nome": "Penna",
+      "testo": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor. Nulla vitae elit libero, a pharetra augue.",
+      "modello": "penna",
+      "anteprima": "",
+      "inquadratura": "0deg 75deg auto",
+      "campo": "30deg",
+      "animazione": "",
+      "stampa": {
+        "materiale": "Stampa_penna",
+        "texture": [
+          1024,
+          128
+        ],
+        "centro": [
+          512,
+          64
+        ],
+        "lato": 112,
+        "larghezza": 980,
+        "k": 1,
+        "fondo": false
+      },
+      "colore": [],
+      "colori": [
+        {
+          "nome": "Blu IMPRINT",
+          "hex": "#2a4f8c"
+        }
+      ],
+      "dimensione": 1
+    },
+    {
+      "id": "astuccio",
+      "nome": "Astuccio",
+      "testo": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur blandit tempus porttitor. Aenean eu leo quam, pellentesque ornare sem lacinia quam venenatis vestibulum.",
+      "modello": "astuccio",
+      "anteprima": "",
+      "inquadratura": "-20deg 72deg auto",
+      "campo": "30deg",
+      "animazione": "",
+      "stampa": {
+        "materiale": "Stampa_logo",
+        "texture": [
+          768,
+          768
+        ],
+        "centro": [
+          384,
+          384
+        ],
+        "lato": 660,
+        "k": 1,
+        "fondo": false
+      },
+      "colore": [
+        "Tela"
+      ],
+      "colori": [
+        {
+          "nome": "Naturale",
+          "hex": "#9c9378",
+          "tinta": "#ffffff"
+        },
+        {
+          "nome": "Nero",
+          "hex": "#2a2a2d",
+          "tinta": "#4a4a4a"
+        },
+        {
+          "nome": "Blu IMPRINT",
+          "hex": "#0072b1",
+          "tinta": "#7fc4ff"
+        },
+        {
+          "nome": "Giallo",
+          "hex": "#ffc83d",
+          "tinta": "#fff0a0"
+        },
+        {
+          "nome": "Rosso",
+          "hex": "#c8102e",
+          "tinta": "#ff8a8a"
+        }
+      ],
+      "dimensione": 1.1
+    },
+    {
+      "id": "borsetta",
+      "nome": "Borsetta",
+      "testo": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas faucibus mollis interdum. Nullam quis risus eget urna mollis ornare vel eu leo, donec sed odio dui.",
+      "modello": "bag",
+      "anteprima": "",
+      "inquadratura": "18deg 80deg auto",
+      "campo": "30deg",
+      "animazione": "Veline",
+      "stampa": {
+        "materiale": "Stampa_logo",
+        "texture": [
+          768,
+          768
+        ],
+        "centro": [
+          384,
+          384
+        ],
+        "lato": 660,
+        "k": 1,
+        "fondo": false
+      },
+      "colore": [
+        "Shopping_Bag_Exterior"
+      ],
+      "colori": [
+        {
+          "nome": "Blu notte",
+          "hex": "#08203a"
+        },
+        {
+          "nome": "Bianco",
+          "hex": "#f2f2f0"
+        },
+        {
+          "nome": "Nero",
+          "hex": "#1c1c1f"
+        },
+        {
+          "nome": "Blu IMPRINT",
+          "hex": "#0072b1"
+        },
+        {
+          "nome": "Giallo",
+          "hex": "#ffc83d"
+        },
+        {
+          "nome": "Rosso",
+          "hex": "#c8102e"
+        }
+      ],
+      "dimensione": 1
+    },
+    {
+      "id": "maglia",
+      "nome": "Maglia",
+      "testo": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus. Vestibulum id ligula porta felis euismod semper, nulla vitae elit libero a pharetra augue.",
+      "modello": "maglia",
+      "anteprima": "assets/catalog/previews/maglia.webp",
+      "inquadratura": "0deg 80deg auto",
+      "campo": "28deg",
+      "stampa": {
+        "materiale": "Stampa_logo",
+        "texture": [
+          1160,
+          1160
+        ],
+        "centro": [
+          580,
+          580
+        ],
+        "lato": 1000,
+        "k": 1,
+        "fondo": false
+      },
+      "colore": [
+        "Cotone"
+      ],
+      "colori": [
+        {
+          "nome": "Bianco",
+          "hex": "#f5f5f3"
+        },
+        {
+          "nome": "Nero",
+          "hex": "#232326"
+        },
+        {
+          "nome": "Blu IMPRINT",
+          "hex": "#0072b1"
+        },
+        {
+          "nome": "Giallo",
+          "hex": "#ffc83d"
+        },
+        {
+          "nome": "Rosso",
+          "hex": "#c8102e"
+        }
+      ],
+      "animazione": "",
+      "dimensione": 1
+    },
+    {
+      "id": "borraccia",
+      "nome": "Borraccia",
+      "testo": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras mattis consectetur purus sit amet fermentum. Donec ullamcorper nulla non metus auctor fringilla, aenean lacinia bibendum nulla.",
+      "modello": "borraccia",
+      "anteprima": "assets/catalog/previews/borraccia.webp",
+      "inquadratura": "8deg 80deg auto",
+      "campo": "24deg",
+      "stampa": {
+        "materiale": "Corpo_bianco",
+        "texture": [
+          2048,
+          2048
+        ],
+        "centro": [
+          1024,
+          1052
+        ],
+        "lato": 468,
+        "k": 0.925,
+        "fondo": true
+      },
+      "colore": [],
+      "colori": [
+        {
+          "nome": "Bianco",
+          "hex": "#eff0f2"
+        },
+        {
+          "nome": "Nero",
+          "hex": "#232326"
+        },
+        {
+          "nome": "Blu IMPRINT",
+          "hex": "#0072b1"
+        },
+        {
+          "nome": "Giallo",
+          "hex": "#ffc83d"
+        },
+        {
+          "nome": "Rosso",
+          "hex": "#c8102e"
+        }
+      ],
+      "animazione": "",
+      "dimensione": 1.06
+    },
+    {
+      "id": "tazza",
+      "nome": "Tazza",
+      "testo": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      "modello": "tazza",
+      "anteprima": "assets/social/previews/tazza.webp",
+      "inquadratura": "-30deg 76deg auto",
+      "campo": "28deg",
+      "stampa": {
+        "materiale": "Tazza_web",
+        "texture": [
+          2048,
+          1024
+        ],
+        "centro": [
+          1024,
+          460
+        ],
+        "lato": 572,
+        "k": 0.757,
+        "fondo": true
+      },
+      "colore": [
+        "Manico_web"
+      ],
+      "colori": [
+        {
+          "nome": "Bianco",
+          "hex": "#f0f0ee"
+        },
+        {
+          "nome": "Nero",
+          "hex": "#232326"
+        },
+        {
+          "nome": "Blu IMPRINT",
+          "hex": "#0072b1"
+        },
+        {
+          "nome": "Giallo",
+          "hex": "#ffc83d"
+        },
+        {
+          "nome": "Rosso",
+          "hex": "#c8102e"
+        }
+      ],
+      "animazione": "",
+      "dimensione": 0.74
+    },
+    {
+      "id": "portachiavi",
+      "nome": "Portachiavi",
+      "testo": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam porta sem malesuada magna mollis euismod. Praesent commodo cursus magna, vel scelerisque nisl consectetur et.",
+      "modello": "portachiavi",
+      "anteprima": "",
+      "inquadratura": "0deg 78deg auto",
+      "campo": "30deg",
+      "animazione": "",
+      "stampa": {
+        "materiale": "Stampa_logo",
+        "texture": [
+          768,
+          768
+        ],
+        "centro": [
+          384,
+          384
+        ],
+        "lato": 660,
+        "k": 1,
+        "fondo": false
+      },
+      "colore": [
+        "nick"
+      ],
+      "colori": [
+        {
+          "nome": "Naturale",
+          "hex": "#ddd5c8",
+          "tinta": "#ffffff"
+        },
+        {
+          "nome": "Nero",
+          "hex": "#2a2a2d",
+          "tinta": "#3b3b3e"
+        },
+        {
+          "nome": "Blu IMPRINT",
+          "hex": "#0072b1",
+          "tinta": "#3d9ae0"
+        },
+        {
+          "nome": "Giallo",
+          "hex": "#ffc83d",
+          "tinta": "#ffd968"
+        },
+        {
+          "nome": "Rosso",
+          "hex": "#c8102e",
+          "tinta": "#ff4a5c"
+        }
+      ],
+      "dimensione": 1
+    }
+  ]
+}

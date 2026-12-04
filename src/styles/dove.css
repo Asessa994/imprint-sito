@@ -1,0 +1,50 @@
+/* "Dove siamo": globo con i continenti adesivi su foglio bianco. */
+.dove-content{max-width:1440px;margin:0 auto;padding:clamp(150px,19svh,230px) 40px 120px;text-align:center;color:var(--imprint-dove-text)}
+.dove-title{margin:0;font:500 clamp(3.5rem,7.8vw,8rem)/1.04 ImprintTight,Arial,sans-serif;letter-spacing:-.055em}
+.dove-title span{color:var(--imprint-dove-accent)}
+.dove-globe{position:relative;width:min(720px,88vw,72svh);aspect-ratio:1;margin:clamp(10px,3svh,40px) auto 0;isolation:isolate}
+/* ombra a terra del globo */
+.dove-globe::before{content:"";position:absolute;left:18%;right:18%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,#00456938,#00456900);z-index:-1}
+.dove-globe canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.dove-globe[data-dragging=true] canvas{cursor:grabbing}
+.dove-globe[data-state=fallback] canvas{display:none}
+.dove-globe[data-state=fallback]{aspect-ratio:auto;height:0}
+.dove-pin{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;-webkit-tap-highlight-color:transparent;will-change:transform,opacity;z-index:2;color:inherit;text-decoration:none;--pole:78px;--post:14px;--board:280px}
+.dove-pin-dot{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--imprint-dove-accent);border:3px solid #fff;box-shadow:0 3px 8px #00213a55;pointer-events:auto;cursor:pointer;transition:transform .2s}
+.dove-pin-dot::before{content:"";position:absolute;inset:-16px;border-radius:50%}           /* area da toccare di 44 px */
+.dove-pin-dot::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #fff;opacity:0;animation:dove-pulse 2.2s ease-out infinite}
+.dove-pin[data-open=true] .dove-pin-dot{transform:scale(.8)}
+.dove-pin:focus-visible{outline:none}
+.dove-pin:focus-visible .dove-pin-dot{outline:3px solid #ffc83d;outline-offset:4px}
+@keyframes dove-pulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+/* etichetta: un adesivo bianco sopra il punto (sparisce quando c'è il cartello) */
+.dove-pin-label{position:absolute;left:0;bottom:20px;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;padding:.5em .9em .55em;border-radius:999px;background:#fff;color:var(--imprint-dove-text);font:500 clamp(.9rem,1.4vw,1.1rem)/1 ImprintTight,Arial,sans-serif;letter-spacing:-.01em;box-shadow:0 6px 14px #00213a33;pointer-events:auto;cursor:pointer;transition:opacity .18s,transform .18s}
+.dove-pin-label strong{font-weight:700;color:var(--imprint-dove-accent)}
+.dove-pin[data-open=true] .dove-pin-label{opacity:0;transform:translateX(-50%) translateY(8px) rotate(-3deg) scale(.9);pointer-events:none}
+
+/* cartello di legno: palo che spunta dal punto e tavole color pesca (disegno in Dove.astro) */
+.dove-sign{position:absolute;left:0;top:0;width:0;height:0}
+.dove-sign-pole{position:absolute;left:calc(var(--post) / -2);bottom:0;width:var(--post);height:var(--pole);border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#d88a6b,#f3ad8d 38%,#eb9e7d 70%,#cf7f61);box-shadow:2px 1px 3px #00213a2e;transform-origin:50% 100%;transform:scaleY(0);transition:transform .2s ease-in}
+.dove-pin[data-open=true] .dove-sign-pole{pointer-events:auto;transform:scaleY(1);transition:transform .32s cubic-bezier(.2,.9,.25,1.15)}
+.dove-sign-board{position:absolute;bottom:calc(var(--pole) - 18px);left:calc(var(--board) / -2 + var(--shift,0px));width:var(--board);aspect-ratio:280/164;visibility:hidden;opacity:0;transform-origin:calc(50% - var(--shift,0px)) 100%;filter:drop-shadow(0 10px 10px #00213a40);pointer-events:none;cursor:pointer}
+.dove-pin[data-open=true] .dove-sign-board{visibility:visible;opacity:1;pointer-events:auto;animation:dove-sign-in .8s .14s cubic-bezier(.3,.7,.3,1) both}
+/* entra come piantato a terra: sale, oscilla e si assesta */
+@keyframes dove-sign-in{0%{opacity:0;transform:translateY(30%) scale(.4) rotate(-12deg)}40%{opacity:1;transform:translateY(-4%) scale(1.04) rotate(5deg)}62%{transform:rotate(-3deg)}80%{transform:rotate(1.2deg)}100%{opacity:1;transform:none}}
+.dove-sign-wood{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.dove-sign-text{position:absolute;inset:0;color:#5b2717;font-family:ImprintTight,Arial,Helvetica,sans-serif;font-size:calc(var(--board) / 280 * 16px);white-space:nowrap;text-align:center}
+.dove-sign-text>span{position:absolute;left:0;right:0;top:var(--y);transform:translateY(-50%) rotate(var(--r));line-height:1}
+.dove-sign-kicker{font-size:.72em;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#93492f}
+.dove-sign-street{font-size:1.4em;font-weight:700;letter-spacing:-.02em}
+.dove-sign-city{font-size:1.02em;font-weight:500}
+.dove-sign-cta{font-size:.82em;font-weight:700;color:#93492f;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.2em}
+.dove-touch{display:none}
+@media(hover:none){.dove-touch{display:inline}.dove-mouse{display:none}}
+.dove-hint{margin:clamp(14px,2.4svh,28px) 0 0;font:500 .875rem/1.2 Arial,Helvetica,sans-serif;letter-spacing:.04em;text-transform:uppercase;opacity:.55}
+.dove-globe[data-state=fallback]~.dove-hint{display:none}
+.dove-city{margin:.5em auto 0;max-width:22em;font:500 clamp(1.5rem,2.6vw,2.25rem)/1.15 ImprintTight,Arial,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+.dove-city a{color:inherit;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.16em;text-decoration-color:#00456955}
+.dove-city a:hover{color:var(--imprint-dove-accent);text-decoration-color:currentColor}
+.stage[data-section=dove] .controls,.stage[data-section=dove] .scroll-prompt{opacity:0;visibility:hidden;pointer-events:none}
+body:has(#stage[data-section=dove]) .layout-tools{visibility:hidden;pointer-events:none}
+@media(max-width:600px){.dove-pin{--pole:50px;--post:10px;--board:212px}.dove-city{font-size:1.375rem;padding:0 24px}.dove-city-sep{display:block;font-size:0}.dove-content{padding:150px 0 90px}.dove-title{font-size:clamp(3rem,12.5vw,4.5rem)}.dove-globe{width:min(112vw,64svh);margin-left:50%;transform:translateX(-50%)}.dove-content{overflow-x:clip}}
+@media(prefers-reduced-motion:reduce){.dove-pin-dot::after{animation:none}.dove-pin[data-open=true] .dove-sign-board{animation:none}.dove-sign-pole,.dove-pin[data-open=true] .dove-sign-pole{transition:none}}

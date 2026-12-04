@@ -35,6 +35,9 @@ for (const name of ['maglia', 'borraccia', 'notebook', 'scatola', 'tazza', 'stic
   bubbles[name] = 'assets/catalog/bubbles/' + name + '.svg?v=' + digest(await fs.readFile(path.join(pub, 'catalog/bubbles', name + '.svg')));
 }
 
+// mappa del globo "Dove siamo" (tools/globo/crea-mappa.mjs)
+const globoVersion = digest(await fs.readFile(path.join(pub, 'globo', 'terre.png')));
+
 // script della pagina (cache)
 const js = {};
 for (const name of (await fs.readdir(path.join(pub, 'js'))).filter(n => n.endsWith('.js'))) {
@@ -51,5 +54,5 @@ await fs.writeFile(path.join(storyDir, 'index.html'), template.split('__STORY_VE
 // suono dello strappo: incorporato nella pagina (49 KB) come nel prototipo
 const paperAudio = 'data:audio/mpeg;base64,' + (await fs.readFile(path.join(root, 'src/build-assets/paper-rip-sync.mp3'))).toString('base64');
 
-await fs.writeFile(path.join(root, 'src/data/generated.json'), JSON.stringify({ themeCss, frameVersions, frameShapes, bubbles, js, storyVersion, paperAudio }));
+await fs.writeFile(path.join(root, 'src/data/generated.json'), JSON.stringify({ themeCss, frameVersions, frameShapes, bubbles, js, storyVersion, globoVersion, paperAudio }));
 console.log('IMPRINT: dati preparati (' + Object.keys(frameVersions).length + ' modelli, storia ' + storyVersion + ').');

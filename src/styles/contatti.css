@@ -1,0 +1,76 @@
+/* Pagina Contattaci: scritta enorme, quaderno 3D che si apre, modulo sulla pagina (src/pages/contattaci.astro, contatti.js) */
+.contatti-body{background:var(--imprint-contatti);color:#fff;font-family:ImprintTight,Arial,Helvetica,sans-serif}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.contatti{--ease:cubic-bezier(.65,0,.25,1);position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
+
+/* 1. la scritta arriva per prima */
+.contatti-title{position:absolute;left:0;right:0;top:clamp(92px,13svh,140px);margin:0;text-align:center;color:var(--imprint-prova-titolo);font-size:clamp(4.2rem,15.5vw,16rem);font-weight:600;line-height:.86;letter-spacing:-.065em;z-index:0;animation:contatti-title-in .9s cubic-bezier(.2,.9,.3,1) backwards;transition:opacity .5s,transform .8s var(--ease)}
+@keyframes contatti-title-in{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+.contatti:is([data-stage=open],[data-stage=sending]) .contatti-title{opacity:0;transform:translateY(-14%) scale(.95)}
+
+/* 2. poi il quaderno, davanti alla scritta */
+.contatti-book{position:absolute;inset:0;z-index:1;opacity:0;transform:translateY(14svh);transition:opacity .7s,transform 1.1s cubic-bezier(.2,.9,.3,1)}
+.contatti:not([data-stage=intro]) .contatti-book{opacity:1;transform:none}
+.contatti-book model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent}
+.contatti-book model-viewer::part(default-progress-bar){display:none}
+.contatti[data-stage=peek] .contatti-book model-viewer{cursor:pointer}
+
+/* "Apri": compare passando sul quaderno (su telefono è sempre visibile) */
+.contatti-open{padding:.7em 1.5em;border:0;border-radius:999px;background:#fff;color:var(--imprint-deep);font:600 clamp(1.05rem,1.4vw,1.25rem)/1 ImprintTight,Arial,sans-serif;box-shadow:0 10px 26px #00213a45;opacity:0;transform:translateY(-70%) scale(.6);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none;cursor:pointer}
+.contatti[data-stage=peek] .contatti-open,.contatti-open:focus-visible{opacity:1;transform:translateY(-70%) scale(1);pointer-events:auto}
+.contatti-open:focus-visible{outline:3px solid #ffc83d;outline-offset:4px}
+@media(hover:none){.contatti[data-stage=closed] .contatti-open{opacity:1;transform:translateY(-70%) scale(1);pointer-events:auto}}
+.contatti-corner{width:1px;height:1px;pointer-events:none;opacity:0}
+
+/* X in alto al centro (come in Prova il tuo logo): richiude il quaderno */
+.contatti-close{position:fixed;left:50%;top:30px;z-index:65;width:52px;height:52px;margin-left:-26px;display:grid;place-items:center;padding:0;border-radius:50%;background:transparent;border:1.5px solid #ffffff80;color:#fff;cursor:pointer;opacity:0;visibility:hidden;transform:scale(.5) rotate(-90deg);transition:opacity .3s,transform .5s cubic-bezier(.3,1.5,.5,1),visibility 0s .5s,background-color .2s}
+.contatti-close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.contatti[data-stage=open] .contatti-close{opacity:1;visibility:visible;transform:none;transition:opacity .3s .7s,transform .6s cubic-bezier(.3,1.5,.5,1) .7s,visibility 0s,background-color .2s}
+.contatti-close:hover{background:#ffffff1f}
+.contatti-close:focus-visible{outline:3px solid #ffc83d;outline-offset:4px}
+html.menu-open .contatti-close{opacity:0!important;visibility:hidden!important}
+@media(max-width:700px){.contatti-close{position:absolute;top:auto;bottom:max(18px,env(safe-area-inset-bottom))}}
+
+/* 3. il modulo sta sulla pagina del quaderno aperto (posizione e misura le dà contatti.js) */
+.contatti-form{--pw:440px;position:absolute;z-index:2;left:0;top:0;width:var(--pw);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--pw) * .012);padding:calc(var(--pw) * .07) calc(var(--pw) * .085);color:#1d3557;font-size:clamp(11px,calc(var(--pw) * .034),17px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.contatti[data-stage=open] .contatti-form{opacity:1;visibility:visible;transition:opacity .45s .7s,visibility 0s .7s}
+.contatti-form-title{margin:0 0 .3em;font-size:1.9em;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--imprint-brand)}
+.contatti-row{display:grid;grid-template-columns:1fr 1fr;gap:0 1em}
+.contatti-field label{display:block;font-size:.82em;font-weight:600;letter-spacing:.01em;color:#36506b}
+.contatti-field label span{color:var(--imprint-brand)}
+.contatti-opt{font-weight:400;color:#6a7f93!important}
+/* campi come righe del quaderno */
+.contatti-field :is(input,select,textarea){display:block;width:100%;padding:.25em .1em .3em;border:0;border-bottom:1.5px solid #9fb8cf;border-radius:0;background:transparent;color:#10243a;font:inherit;font-size:1.05em;outline:none;transition:border-color .2s}
+.contatti-field textarea{resize:none;line-height:1.5;background-image:linear-gradient(transparent calc(1.5em - 1.5px),#c9d8e6 calc(1.5em - 1.5px),#c9d8e6 1.5em,transparent 1.5em);background-size:100% 1.5em;border-bottom-color:#9fb8cf}
+.contatti-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#36506b 50%),linear-gradient(135deg,#36506b 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.contatti-field :is(input,select,textarea):focus{border-bottom-color:var(--imprint-brand);border-bottom-width:2.5px}
+.contatti-field[data-state=bad] :is(input,select,textarea){border-bottom-color:#d11a2a}
+.contatti-field[data-state=good] :is(input,select,textarea){border-bottom-color:#1f9d55}
+.contatti-error{min-height:1.15em;margin:.15em 0 0;font-size:.74em;font-weight:500;color:#c0142a}
+.contatti-check{display:grid;grid-template-columns:auto 1fr;gap:0 .6em;align-items:center}
+.contatti-check input{width:1.2em;height:1.2em;margin:0;accent-color:var(--imprint-brand);cursor:pointer}
+.contatti-check label{font-weight:500;cursor:pointer}
+.contatti-check a{color:var(--imprint-brand);text-underline-offset:.15em}
+.contatti-check .contatti-error{grid-column:2}
+.contatti-send{align-self:flex-start;display:inline-flex;align-items:center;gap:.5em;margin-top:.2em;padding:.65em 1.5em;border:0;border-radius:999px;background:var(--imprint-brand);color:#fff;font:600 1.05em/1 ImprintTight,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 16px #0072b140;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.contatti-send:hover{transform:scale(1.05)}
+.contatti-send:focus-visible,.contatti-form a:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+.contatti-form[data-shake=true]{animation:contatti-shake .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes contatti-shake{10%,90%{translate:-1px 0}20%,80%{translate:3px 0}30%,50%,70%{translate:-5px 0}40%,60%{translate:5px 0}}
+
+/* 4. inviato: il quaderno si richiude e sotto compare il grazie */
+.contatti-done{position:absolute;z-index:3;left:50%;bottom:clamp(24px,6svh,60px);width:min(560px,calc(100% - 40px));transform:translateX(-50%);text-align:center}
+.contatti-done p{margin:0 0 14px;font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:600;line-height:1.3;outline:none}
+.contatti-done small{font-size:.75em;font-weight:500;opacity:.8}
+.contatti-again{padding:.8em 1.6em;border:1.5px solid #ffffffa0;border-radius:999px;background:transparent;color:#fff;font:600 1rem/1 ImprintTight,Arial,sans-serif;cursor:pointer}
+.contatti-again:hover{background:#ffffff22}
+.contatti-again:focus-visible{outline:3px solid #ffc83d;outline-offset:3px}
+
+/* senza 3D: il modulo su un foglio sotto la scritta */
+.contatti[data-3d=no]{display:flex;flex-direction:column;align-items:center;padding:clamp(92px,13svh,140px) 20px 40px}
+.contatti[data-3d=no] .contatti-title{position:static}
+.contatti[data-3d=no] :is(.contatti-book,.contatti-close){display:none}
+.contatti[data-3d=no] .contatti-form{--pw:min(560px,100%);position:static;width:var(--pw);margin-top:24px;border-radius:18px;background:#fff;opacity:1;visibility:visible;font-size:16px}
+.contatti[data-3d=no] .contatti-done{position:static;transform:none;margin-top:20px}
+@media(max-width:700px){.contatti-title{top:96px;font-size:clamp(3.2rem,17vw,6rem)}}
+@media(prefers-reduced-motion:reduce){.contatti-title,.contatti-book,.contatti-form{animation:none!important;transition:none!important}}

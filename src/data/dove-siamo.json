@@ -1,0 +1,11 @@
+{
+  "_nota": "Punto segnato sul globo della sezione Dove siamo: latitudine e longitudine in gradi (nord ed est positivi). Togliendo lat/lon il segnaposto sparisce. Passando sul punto compare il cartello con l'indirizzo; cliccandolo si apre 'indicazioni' (Google Maps).",
+  "lat": 40.7508646,
+  "lon": 14.6382869,
+  "etichetta": "IMPRINT",
+  "sottotitolo": "Nocera Inferiore",
+  "via": "Via Sant'Anna, 93",
+  "cap": "84014",
+  "comune": "Nocera Inferiore (SA)",
+  "indicazioni": "https://www.google.com/maps/dir//Via+Sant'Anna,+93,+84014+Nocera+Inferiore+SA/@40.7508686,14.635712,854m/data=!3m1!1e3!4m17!1m8!3m7!1s0x133bb8b657c7586d:0x1ada3841d52ae666!2sVia+Sant'Anna,+93,+84014+Nocera+Inferiore+SA!3b1!8m2!3d40.7508646!4d14.6382869!16s%2Fg%2F11kq9h_1gq!4m7!1m0!1m5!1m1!1s0x133bb8b657c7586d:0x1ada3841d52ae666!2m2!1d14.6382869!2d40.7508646?entry=ttu"
+}

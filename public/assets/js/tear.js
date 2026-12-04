@@ -489,6 +489,14 @@
       if (arrival < 1) arrivalFrame = requestAnimationFrame(step); else finishArrival();
     });
   }
+  // Tornando alla home dal logo di una pagina interna (menu.js) l'adesivo è già strappato: niente arrivo né strappo.
+  var skipIntro = false;
+  try { skipIntro = sessionStorage.getItem('imprint-home') === 'strappato'; sessionStorage.removeItem('imprint-home'); } catch (e) {}
+  function showTorn() {
+    cancelAnimationFrame(arrivalFrame);
+    arrived = true; arrival = 1; stage.dataset.arrival = 'done';
+    committed = true; manualTear = 1; setProgress(1);
+  }
   function finishArrival() {
     arrived = true; arrival = 1; stage.dataset.arrival = 'done'; render(progress); updateControls();
     if (focusAfterArrival) { focusAfterArrival = false; handle.focus({ preventScroll: true }); }
@@ -891,7 +899,7 @@
     window.dispatchEvent(new CustomEvent('imprint-sticker-ready', { detail: { texture: graphics.intact } }));
     resize(); setProgress(0); loadingLabel.textContent = 'Adesivo pronto: strappalo dall’angolo in alto a sinistra.';
     updateControls(); updateSoundControl();layoutPanel.setReady();
-    (window.ImprintLoader ? window.ImprintLoader.finish() : Promise.resolve()).then(startArrival);
+    (window.ImprintLoader ? window.ImprintLoader.finish() : Promise.resolve()).then(skipIntro ? showTorn : startArrival);
   }).catch(function (error) {
     loadingLabel.textContent = 'Non riesco a preparare l’animazione. Prova ad aggiornare la pagina o ad aprirla con Chrome o Edge.';
     if (window.ImprintLoader) window.ImprintLoader.fail(loadingLabel.textContent);

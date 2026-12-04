@@ -24,5 +24,15 @@
   Cache-Control: public, max-age=86400
 /assets/intro/*
   Cache-Control: public, max-age=86400
+/assets/globo/*
+  Cache-Control: public, max-age=86400
 /assets/story/*
   Cache-Control: public, max-age=3600
+/assets/come-lavoriamo/*
+  Cache-Control: public, max-age=86400
+/assets/chi-siamo/*
+  Cache-Control: public, max-age=86400
+/assets/menu/*
+  Cache-Control: public, max-age=86400
+/assets/prova-logo/*
+  Cache-Control: public, max-age=86400

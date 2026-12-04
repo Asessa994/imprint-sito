@@ -1,0 +1,40 @@
+---
+// Barra in alto e menu a tutto schermo (public/assets/js/menu.js, stili in src/styles/menu.css).
+// - Dopo lo strappo del logo compaiono il pulsante del menu e "Contattaci".
+// - Appena si scorre i pulsanti salgono in alto a destra e a sinistra si attacca il logo IMPRINT come un adesivo
+//   (cliccandolo si torna all'inizio).
+// - Il menu: logo grande un po' staccato a sinistra, voci a destra; passando il mouse su una voce spunta un modello 3D.
+// Voci, pagine e modelli si cambiano in src/data/menu.json.
+import { site } from '../lib/site';
+import MenuVoci from './MenuVoci.astro';
+const { menu, social } = site;
+// pagina = true nelle pagine interne: barra sempre in alto e logo già attaccato
+const { pagina = false } = Astro.props as { pagina?: boolean };
+const year = new Date().getFullYear();
+---
+<header class="site-header" id="site-header" data-visible="false" data-scrolled="false" data-menu="closed" data-section={pagina ? 'page' : 'entry'} data-mode={pagina ? 'page' : 'home'}>
+  <a class="site-logo" id="site-logo" href="/" aria-label="IMPRINT, torna all’inizio" data-state="off">
+    <canvas class="site-logo-canvas" aria-hidden="true"></canvas>
+  </a>
+  <div class="site-actions">
+    <button class="site-menu-toggle" id="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Apri il menu">
+      <span class="site-menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <a class="site-contact" href={menu.contattaci}>Contattaci</a>
+  </div>
+</header>
+<div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" data-state="closed">
+  <div class="site-menu-inner">
+    <div class="site-menu-sticker" aria-hidden="true"><canvas class="site-menu-sticker-canvas"></canvas></div>
+    <nav class="site-menu-nav" aria-label="Menu principale">
+      <MenuVoci />
+    </nav>
+    <footer class="site-menu-foot">
+      <p class="site-menu-legal">© IMPRINT {year}<span aria-hidden="true"> · </span><a href="/privacy">Privacy</a></p>
+      <ul class="site-menu-social">
+        <li><a href={social.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={social.tiktok} target="_blank" rel="noopener">TikTok</a></li>
+      </ul>
+    </footer>
+  </div>
+</div>

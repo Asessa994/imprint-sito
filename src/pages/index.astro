@@ -5,8 +5,10 @@ import About from '../components/About.astro';
 import Products from '../components/Products.astro';
 import Method from '../components/Method.astro';
 import Social from '../components/Social.astro';
+import Dove from '../components/Dove.astro';
 import Footer from '../components/Footer.astro';
 import Intro from '../components/Intro.astro';
+import Menu from '../components/Menu.astro';
 ---
 <Base
   title="IMPRINT — Stampe e gadget personalizzati a Nocera Inferiore"
@@ -20,11 +22,13 @@ import Intro from '../components/Intro.astro';
       <Products />
       <Method />
       <Social />
+      <Dove />
       <Footer />
     </div>
     <div class="paper-layer" aria-hidden="true"><canvas id="paper-pages" aria-hidden="true" hidden></canvas></div>
     <Intro />
   </div>
+  <Menu />
   <noscript>
     <style is:inline>.source#intact-source{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.loading,.controls,.tear-handle,.tear-cue,.intro-loader{display:none}</style>
     <p class="noscript-note">Attiva JavaScript nel browser per strappare l’adesivo.</p>

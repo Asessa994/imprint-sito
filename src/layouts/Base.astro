@@ -7,9 +7,11 @@ import '../styles/catalog.css';
 import '../styles/tunnel.css';
 import '../styles/method.css';
 import '../styles/social.css';
+import '../styles/dove.css';
 import '../styles/pages.css';
 import '../styles/loader.css';
 import '../styles/footer.css';
+import '../styles/menu.css';
 
 interface Props { title: string; description: string; withScripts?: boolean }
 const { title, description, withScripts = true } = Astro.props;
@@ -36,6 +38,7 @@ const ogImage = Astro.site ? new URL('/og-imprint.jpg', Astro.site).href : '/og-
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <style is:inline set:html={site.themeCss}></style>
+<Fragment set:html={site.transitionHead} />
 </head>
 <body>
 <slot />
@@ -47,5 +50,6 @@ const ogImage = Astro.site ? new URL('/og-imprint.jpg', Astro.site).href : '/og-
     {site.scripts.map((src) => <script is:inline src={src}></script>)}
   </>
 )}
+<script is:inline src={site.js('transizioni')}></script>
 </body>
 </html>

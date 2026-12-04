@@ -20,7 +20,8 @@
       { direction: 'left-right', angle: 3, curl: .27 },
       { direction: 'right-left', angle: -2.5, curl: .28 },
       { direction: 'left-right', angle: 2, curl: .27 },
-      { direction: 'right-left', angle: -2, curl: .28 }
+      { direction: 'right-left', angle: -2, curl: .28 },
+      { direction: 'left-right', angle: 2.5, curl: .27 }
     ];
     var width = 1, height = 1, dpi = 1, paperHeight = 1, headroom = 1, transitions = [], flowEnabled = false, tearing = -1;
     var reduced = matchMedia('(prefers-reduced-motion: reduce)');

@@ -1,0 +1,78 @@
+---
+// Pagina Contattaci (modulo di prova: per ora non invia niente).
+// 1. compare la scritta CONTATTACI enorme al centro, poi il quaderno IMPRINT chiuso davanti;
+// 2. passando il mouse sul quaderno compare "Apri" e la copertina si socchiude;
+// 3. al clic il quaderno si apre del tutto e sulla pagina c'è il modulo;
+// 4. dopo "Invia" (con tutti i campi a posto) il quaderno si richiude.
+// Modello: public/assets/models/quaderno.glb (tools/modelli/prepara-quaderno.py). Logica: public/assets/js/contatti.js.
+import Page from '../layouts/Page.astro';
+import '../styles/contatti.css';
+---
+<Page title="Contattaci — IMPRINT" description="Scrivici per un preventivo o un’idea: stampe e gadget personalizzati a Nocera Inferiore." scripts={['contatti']} pageClass="contatti-body">
+  <main id="page-main" class="contatti" data-stage="intro" data-3d="unknown">
+    <h1 class="contatti-title">Contattaci</h1>
+    <div class="contatti-book" id="contatti-book">
+      <model-viewer id="contatti-quaderno" src="/assets/models/quaderno.glb" alt="Quaderno IMPRINT: aprilo per scriverci" loading="eager"
+        interaction-prompt="none" disable-zoom disable-pan touch-action="pan-y" camera-target="0.004m 0.118m 0m" min-camera-orbit="auto auto 0.05m" max-camera-orbit="auto auto 5m"
+        camera-orbit="26deg 82deg 0.62m" field-of-view="30deg" interpolation-decay="110" shadow-intensity="1.1" shadow-softness=".85"
+        tone-mapping="neutral" exposure="1.05" animation-name="Apri">
+        <button class="contatti-open" slot="hotspot-apri" data-position="0.004m 0.214m 0.006m" data-normal="0m 0m 1m" type="button" aria-controls="contatti-form">Apri</button>
+        <div class="contatti-corner" slot="hotspot-pagina-a" data-position="-0.069m 0.21m 0.0036m" data-normal="0m 0m 1m"></div>
+        <div class="contatti-corner" slot="hotspot-pagina-b" data-position="0.0788m 0m 0.0036m" data-normal="0m 0m 1m"></div>
+      </model-viewer>
+    </div>
+
+    <button class="contatti-close" id="contatti-close" type="button" aria-label="Chiudi il quaderno e torna indietro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <form class="contatti-form" id="contatti-form" novalidate aria-labelledby="contatti-form-title">
+      <h2 class="contatti-form-title" id="contatti-form-title">Scrivici due righe</h2>
+      <div class="contatti-field">
+        <label for="c-nome">Nome e cognome <span aria-hidden="true">*</span></label>
+        <input id="c-nome" name="nome" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="c-nome-err">
+        <p class="contatti-error" id="c-nome-err" data-msg="Scrivi il tuo nome."></p>
+      </div>
+      <div class="contatti-field">
+        <label for="c-email">Email <span aria-hidden="true">*</span></label>
+        <input id="c-email" name="email" type="email" autocomplete="email" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" aria-describedby="c-email-err">
+        <p class="contatti-error" id="c-email-err" data-msg="Scrivi un’email valida, es. nome@esempio.it."></p>
+      </div>
+      <div class="contatti-row">
+        <div class="contatti-field">
+          <label for="c-tel">Telefono <span class="contatti-opt">(facoltativo)</span></label>
+          <input id="c-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9 +\(\)\.\-]{6,20}" maxlength="20" aria-describedby="c-tel-err">
+          <p class="contatti-error" id="c-tel-err" data-msg="Usa solo cifre, spazi e il +."></p>
+        </div>
+        <div class="contatti-field">
+          <label for="c-tipo">Ti serve <span aria-hidden="true">*</span></label>
+          <select id="c-tipo" name="tipo" required aria-describedby="c-tipo-err">
+            <option value="">Scegli…</option>
+            <option>Preventivo</option>
+            <option>Informazioni</option>
+            <option>Collaborazione</option>
+            <option>Altro</option>
+          </select>
+          <p class="contatti-error" id="c-tipo-err" data-msg="Scegli una voce."></p>
+        </div>
+      </div>
+      <div class="contatti-field">
+        <label for="c-msg">Messaggio <span aria-hidden="true">*</span></label>
+        <textarea id="c-msg" name="messaggio" rows="3" required minlength="10" maxlength="2000" aria-describedby="c-msg-err"></textarea>
+        <p class="contatti-error" id="c-msg-err" data-msg="Scrivi almeno qualche parola."></p>
+      </div>
+      <div class="contatti-field contatti-check">
+        <input id="c-privacy" name="privacy" type="checkbox" required aria-describedby="c-privacy-err">
+        <label for="c-privacy">Ho letto l’<a href="/privacy" target="_blank" rel="noopener">informativa privacy</a> <span aria-hidden="true">*</span></label>
+        <p class="contatti-error" id="c-privacy-err" data-msg="Serve il consenso per risponderti."></p>
+      </div>
+      <button class="contatti-send" type="submit">Invia <span aria-hidden="true">→</span></button>
+    </form>
+
+    <div class="contatti-done" id="contatti-done" hidden>
+      <p tabindex="-1">Grazie! Il tuo messaggio è nel quaderno.<br><small>È un modulo di prova: per ora non viene inviato davvero.</small></p>
+      <button class="contatti-again" id="contatti-again" type="button">Scrivi un altro messaggio</button>
+    </div>
+    <p class="sr-only" id="contatti-stato" role="status"></p>
+  </main>
+</Page>

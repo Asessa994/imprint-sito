@@ -10,6 +10,10 @@
   var out = document.getElementById('intro-loader-count'), errorText = document.getElementById('intro-loader-error');
   var stage = document.getElementById('stage');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ritorno alla home dal logo (adesivo già strappato): niente contatore, si aspetta solo che sia tutto pronto
+  var quiet = false;
+  try { quiet = sessionStorage.getItem('imprint-home') === 'strappato'; } catch (e) {}
+  if (quiet) { out.style.visibility = 'hidden'; reduce = true; }
   var shown = 0, target = 0, start = performance.now(), last = start, finishing = false, failed = false, resolveFinish = null;
 
   function imagesLoaded() {

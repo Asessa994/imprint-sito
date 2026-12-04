@@ -1,0 +1,20 @@
+---
+// Le voci del menu (01 Chi siamo …): usate sia nel menu a tutto schermo sia nel footer, uguali in tutto.
+// Passando il mouse: pillola bianca e modello 3D (menu.js, stili in src/styles/menu.css).
+import { site } from '../lib/site';
+const { menu } = site;
+---
+<ol class="site-menu-list">
+  {menu.voci.map((voce, i) => (
+    <li class="site-menu-item" style={`--i:${i}`} data-active="false">
+      <a class="site-menu-link" href={voce.pagina}>
+        <span class="site-menu-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <span class="site-menu-label">{voce.titolo}</span>
+      </a>
+      <div class="site-menu-model" aria-hidden="true" data-ready="false">
+        <img class="site-menu-poster" src={'/' + voce.anteprima} alt="" loading="lazy" decoding="async">
+        <model-viewer data-src={`/assets/models/${voce.modello}.glb`} data-clip={voce.animazione} alt="" aria-hidden="true" inert tabindex="-1" loading="lazy" interaction-prompt="none" camera-target="auto auto auto" camera-orbit={voce.inquadratura} field-of-view={voce.campo} rotation-per-second="40deg" shadow-intensity="0" tone-mapping="neutral" exposure="1"></model-viewer>
+      </div>
+    </li>
+  ))}
+</ol>

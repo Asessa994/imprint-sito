@@ -1,0 +1,91 @@
+---
+// "Prova il tuo logo": i prodotti a ventaglio sotto il titolo; cliccandone uno fa un giro su se stesso e va a sinistra,
+// a destra compaiono descrizione, colori e caricamento del logo (anteprima solo nel browser, non viene inviato).
+// Prodotti, testi e colori: src/data/prova-logo.json. Animazioni: public/assets/js/prova-logo.js. Stili: src/styles/prova-logo.css.
+import Page from '../layouts/Page.astro';
+import { site } from '../lib/site';
+import '../styles/prova-logo.css';
+const { prova } = site;
+// posizioni del ventaglio: i prodotti sono in ordine di grandezza dal centro (il più grande in mezzo),
+// ai lati più piccoli, più bassi e inclinati. Su telefono due file: in alto i tre centrali, sotto gli altri.
+const n = prova.prodotti.length;
+const mid = (n - 1) / 2;
+const topRow = prova.prodotti.map((_, i) => i).filter((i) => Math.abs(i - mid) <= 1);
+const bottomRow = prova.prodotti.map((_, i) => i).filter((i) => Math.abs(i - mid) > 1);
+const fan = (i: number) => {
+  const d = i - mid, a = Math.abs(d), k = prova.prodotti[i].dimensione ?? 1;
+  const row = topRow.includes(i) ? 0 : 1, list = row ? bottomRow : topRow;
+  const md = list.indexOf(i) - (list.length - 1) / 2;
+  return [
+    `--fx:${(d * 12.6).toFixed(2)}vw`, `--fy:${(11 + Math.pow(a, 1.5) * 2.3).toFixed(2)}svh`,
+    `--fr:${(d * 6).toFixed(1)}deg`, `--fs:${((0.62 - 0.07 * a) * k).toFixed(3)}`, `--z:${10 - Math.round(a)}`,
+    `--mx:${(md * (row ? 22 : 29)).toFixed(2)}vw`, `--my:${row ? 10 : -11}svh`, `--mr:${(md * 5).toFixed(1)}deg`,
+    `--ms:${((row ? 0.36 : (a ? 0.42 : 0.5)) * k).toFixed(3)}`, `--mz:${row ? 1 : (a ? 2 : 3)}`
+  ].join(';');
+};
+---
+<Page title="Prova il tuo logo — IMPRINT" description="Scegli un prodotto, cambia colore e guarda il tuo logo stampato in 3D." scripts={['prova-logo']} pageClass="prova-body">
+  <main id="page-main" class="prova" data-selected="" data-3d="unknown">
+    <h1 class="prova-title">{prova.titolo}</h1>
+    <div class="prova-stage">
+      {prova.prodotti.map((p, i) => (
+        <div class="prova-item" data-id={p.id} data-ready="false" data-state="fan" style={fan(i)}
+             data-print={JSON.stringify(p.stampa)} data-tint={JSON.stringify(p.colore)} data-orbit={p.inquadratura} data-clip={p.animazione}>
+          <div class="prova-float" style={`--d:${i * -1.7}s`}>
+            {p.anteprima && <img class="prova-poster" src={'/' + p.anteprima} alt="" decoding="async">}
+            <model-viewer src={`/assets/models/${p.modello}.glb`} alt={`${p.nome} in 3D`} loading="eager" interaction-prompt="none"
+              disable-zoom disable-pan touch-action="pan-y" camera-target="auto auto auto" camera-orbit={p.inquadratura} field-of-view={p.campo}
+              interpolation-decay="120" shadow-intensity="1" shadow-softness=".8" tone-mapping="neutral" exposure="1.05"></model-viewer>
+          </div>
+          <button class="prova-pick" type="button" aria-label={`Personalizza: ${p.nome}`} aria-controls="prova-panel">
+            <span class="prova-pick-label" aria-hidden="true">Personalizza</span>
+          </button>
+        </div>
+      ))}
+    </div>
+    <p class="prova-invito" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2l-2.6-3.4a1.5 1.5 0 0 1 2.3-1.9L9 14"/></svg>
+      {prova.invito}
+    </p>
+
+    <button class="prova-close" id="prova-close" type="button" aria-label="Chiudi e torna ai prodotti">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <section class="prova-panel" id="prova-panel" aria-label="Personalizza il prodotto">
+      {prova.prodotti.map((p) => (
+        <div class="prova-info" data-id={p.id} hidden>
+          <h2 class="prova-name" tabindex="-1">{p.nome}</h2>
+          <p class="prova-text">{p.testo}</p>
+          <div class="prova-controls">
+            <fieldset class="prova-colors" hidden={p.colori.length < 2}>
+              <legend>Colore</legend>
+              <div class="prova-swatches">
+                {p.colori.map((c, k) => (
+                  <label class="prova-swatch" style={`--c:${c.hex}`} data-tint={c.tinta || c.hex} title={c.nome}>
+                    <input type="radio" name={`colore-${p.id}`} value={k} checked={k === 0}>
+                    <span class="sr-only">{c.nome}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div class="prova-logo">
+              <span class="prova-label">Il tuo logo</span>
+              <div class="prova-logo-row">
+                <label class="prova-upload">
+                  <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="prova-file">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+                  <span class="prova-upload-text">Carica il tuo logo</span>
+                </label>
+                <button class="prova-reset" type="button" hidden>Togli</button>
+              </div>
+            </div>
+          </div>
+          <p class="prova-note">PNG con sfondo trasparente, JPG o SVG. Il logo resta sul tuo dispositivo: serve solo per l’anteprima.</p>
+          <p class="prova-status" role="status"></p>
+          <a class="prova-cta" href={site.menu.contattaci}>Richiedi un preventivo <span aria-hidden="true">→</span></a>
+        </div>
+      ))}
+    </section>
+  </main>
+</Page>
