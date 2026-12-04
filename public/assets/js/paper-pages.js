@@ -45,14 +45,28 @@
       tileCtx.quadraticCurveTo(fx + 1, fy + 1, fx + 2 + hash(f + 2) * 4, fy + hash(f + 51) * 3); tileCtx.stroke();
     }
     var paperPattern = ctx.createPattern(tile, 'repeat');
-    var curlTexture = document.createElement('canvas'); curlTexture.width = 512; curlTexture.height = 96;
-    var curlTextureCtx = curlTexture.getContext('2d');
-    var curlPixels = curlTextureCtx.createImageData(curlTexture.width, curlTexture.height);
+    // materiale della piega: ricalcolato a ogni fotogramma, quindi più piccolo sui telefoni (la piega è stretta, non si nota)
+    var curlTexture = document.createElement('canvas'), curlTextureCtx = curlTexture.getContext('2d'), curlPixels = null;
+    function sizeCurlTexture(w, h) {
+      if (curlTexture.width === w && curlTexture.height === h && curlPixels) return;
+      curlTexture.width = w; curlTexture.height = h; curlPixels = curlTextureCtx.createImageData(w, h);
+    }
+    sizeCurlTexture(512, 96);
     var api = this;
     this.progress = 0; this.totalDistance = 1; this.active = false; this.section = 0; this.atEnd = false;
 
+    // durante lo scroll gli attributi si scrivono solo se cambiano: ogni scrittura fa ricalcolare gli stili
+    // (su Safari per iPhone, a ogni fotogramma, era una delle cause degli scatti)
+    function setData(key, value) { if (stage.dataset[key] !== value) stage.dataset[key] = value; }
+    function setHidden(el, value) { if (el.hidden !== value) el.hidden = value; }
+    function setAttr(el, name, on, value) {
+      if (on) { if (el.getAttribute(name) !== value) el.setAttribute(name, value); }
+      else if (el.hasAttribute(name)) el.removeAttribute(name);
+    }
+    var paperBlank = false;   // la tela della piega è già vuota: niente da cancellare
+
     function selectSection(index) {
-      api.section = index; stage.dataset.section = pages[index].name;
+      api.section = index; setData('section', pages[index].name);
     }
 
     function activateTear(index) {
@@ -97,6 +111,7 @@
 
     this.resize = function (w, h, pixelRatio, introDistance) {
       width = w; height = h; dpi = pixelRatio;
+      if (w < 600) sizeCurlTexture(256, 64); else sizeCurlTexture(512, 96);
       var band = Math.max(20, Math.min(69, Math.min(w, h) * .065));
       var exit = Math.max(h * .24, band * 1.4 + h * .07 + 36);
       headroom = Math.ceil(h * .07 + 32);
@@ -111,24 +126,28 @@
     };
 
     function paintCurlMaterial(angle, radius, depth, length, front, mirrored) {
-      var w = curlTexture.width, h = curlTexture.height, data = curlPixels.data;
+      var w = curlTexture.width, h = curlTexture.height, data = curlPixels.data, grainData = pixels.data;
+      var lx = mirrored ? .52 : -.52, sx = mirrored ? .25 : -.25, f0 = front[0], f1 = front[1], f2 = front[2];
+      var sinU = new Float32Array(w), uAngle = new Float32Array(w);
+      for (var i = 0; i < w; i++) { var uu = i / (w - 1); sinU[i] = Math.sin(uu * Math.PI); uAngle[i] = angle * uu; }
+      var grainStep = 288 / h;   // la grana segue la stessa riga del materiale grande (512×96 → y×3)
       for (var y = 0; y < h; y++) {
-        var v = y / (h - 1), flareDerivative = .82 + .18 * Math.sin(v * Math.PI * .5) + v * .18 * Math.cos(v * Math.PI * .5) * Math.PI * .5;
+        var v = y / (h - 1), sinV = Math.sin(v * Math.PI) * .045;
+        var flareDerivative = .82 + .18 * Math.sin(v * Math.PI * .5) + v * .18 * Math.cos(v * Math.PI * .5) * Math.PI * .5;
+        var ky = depth * radius * flareDerivative, grainRow = ((Math.floor(y * grainStep)) % 256) * 256, row = y * w * 4;
         for (var x = 0; x < w; x++) {
-          var u = x / (w - 1), theta = angle * u + .045 * Math.sin(v * Math.PI) * Math.sin(u * Math.PI);
-          var nx = -depth * Math.sin(theta) * length;
-          var ny = depth * radius * flareDerivative * (1 - Math.cos(theta));
-          var nz = radius * Math.cos(theta) * length;
-          var back = nx * .12 + ny * .20 + nz < 0, sign = back ? -1 : 1;
-          var normal = Math.hypot(nx, ny, nz) || 1;
-          nx = nx / normal * sign; ny = ny / normal * sign; nz = nz / normal * sign;
-          var light = Math.max(0, nx * (mirrored ? .52 : -.52) + ny * -.42 + nz * .74);
-          var shade = .42 + Math.min(1, light) * .58;
-          var sheen = back ? Math.pow(Math.max(0, nx * (mirrored ? .25 : -.25) + ny * -.10 + nz * .963), 22) * 8 : 0;
-          var grain = (pixels.data[(((y * 3) % 256) * 256 + x % 256) * 4] - 234) * .10;
-          var index = (y * w + x) * 4, base = back ? [248, 247, 240] : front;
-          for (var channel = 0; channel < 3; channel++) data[index + channel] = Math.min(255, Math.max(0, base[channel] * shade + sheen + grain));
-          data[index + 3] = 255;
+          var theta = uAngle[x] + sinV * sinU[x], st = Math.sin(theta), ct = Math.cos(theta);
+          var nx = -depth * st * length, ny = ky * (1 - ct), nz = radius * ct * length;
+          var back = nx * .12 + ny * .20 + nz < 0;
+          var inv = 1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
+          if (back) inv = -inv;
+          nx *= inv; ny *= inv; nz *= inv;
+          var light = nx * lx + ny * -.42 + nz * .74; if (light < 0) light = 0; else if (light > 1) light = 1;
+          var shade = .42 + light * .58, sheen = 0;
+          if (back) { var q = nx * sx + ny * -.10 + nz * .963; if (q > 0) { var q2 = q * q, q4 = q2 * q2, q8 = q4 * q4, q16 = q8 * q8; sheen = q16 * q4 * q2 * 8; } }
+          var add = sheen + (grainData[(grainRow + (x & 255)) * 4] - 234) * .10, index = row + x * 4;
+          var r = (back ? 248 : f0) * shade + add, g = (back ? 247 : f1) * shade + add, bl = (back ? 240 : f2) * shade + add;
+          data[index] = r; data[index + 1] = g; data[index + 2] = bl; data[index + 3] = 255;   // Uint8ClampedArray: limita da sé tra 0 e 255
         }
       }
       curlTextureCtx.putImageData(curlPixels, 0, 0);
@@ -162,7 +181,7 @@
     }
 
     function drawPaperCurl(t, tipX, tipTop, bottom, vertical, foldW, color, mirrored) {
-      var mobile = width < 600, rows = mobile ? 28 : 40, columns = mobile ? 22 : 28;
+      var mobile = width < 600, rows = mobile ? 20 : 40, columns = mobile ? 16 : 28;
       var curlAngle = Math.PI + .24 + Math.sin(t * Math.PI) * .18;
       var depthRadius = Math.min(120, Math.max(18, foldW * .33)) * (.82 + .18 * Math.sin(t * Math.PI));
       var endY = bottom + foldW * .30, length = endY - tipTop;
@@ -223,8 +242,8 @@
       ctx.strokeStyle = 'rgba(105,110,104,.60)'; ctx.lineWidth = 1.6; ctx.stroke(lip);
       ctx.strokeStyle = 'rgba(255,255,248,.88)'; ctx.lineWidth = .65; ctx.stroke(lip);
       ctx.restore();
-      stage.dataset.paperModel = 'curved-mesh'; stage.dataset.paperMeshFaces = String(faces.length);
-      stage.dataset.paperDepth = maxDepth.toFixed(1);
+      setData('paperModel', 'curved-mesh'); setData('paperMeshFaces', String(faces.length));
+      setData('paperDepth', maxDepth.toFixed(1));
     }
 
     function drawTear(t, seed, style, seamY, outgoing) {
@@ -298,25 +317,27 @@
     this.render = function (scrollY, enabled) {
       api.progress = clamp(scrollY / api.totalDistance);
       api.atEnd = enabled && scrollY >= api.totalDistance - .5;
-      stage.dataset.bookEnd = String(api.atEnd);
+      setData('bookEnd', String(api.atEnd));
       if (!enabled || !flowEnabled || !transitions.length || scrollY < transitions[0].start) {
-        canvas.hidden = true; api.active = false; selectSection(0);
-        activateTear(-1); introCanvas.hidden = false;
-        controls.removeAttribute('inert'); introCanvas.removeAttribute('aria-hidden');
-        stage.dataset.pageTurn = '0'; stage.dataset.pageTransition = '-1'; return;
+        setHidden(canvas, true); api.active = false; selectSection(0);
+        activateTear(-1); setHidden(introCanvas, false);
+        setAttr(controls, 'inert', false); setAttr(introCanvas, 'aria-hidden', false);
+        setData('pageTurn', '0'); setData('pageTransition', '-1'); return;
       }
-      canvas.hidden = false; api.active = true;
-      introCanvas.hidden = true;
-      introCanvas.setAttribute('aria-hidden', 'true');
-      ctx.setTransform(dpi, 0, 0, dpi, 0, 0); ctx.clearRect(0, 0, width, paperHeight);
+      setHidden(canvas, false); api.active = true;
+      setHidden(introCanvas, true);
+      setAttr(introCanvas, 'aria-hidden', true, 'true');
       var active = null, current = 0;
       for (var i = 0; i < transitions.length; i++) {
         if (scrollY >= transitions[i].end) current = transitions[i].to;
         else if (scrollY >= transitions[i].start) { active = transitions[i]; break; }
         else break;
       }
+      // tra una piega e l'altra la tela resta vuota: si cancella una volta sola, non a ogni fotogramma
+      if (active || !paperBlank) { ctx.setTransform(dpi, 0, 0, dpi, 0, 0); ctx.clearRect(0, 0, width, paperHeight); }
+      paperBlank = !active;
       if (active) {
-        controls.setAttribute('inert', '');
+        setAttr(controls, 'inert', true, '');
         var t = clamp((scrollY - active.start) / (active.end - active.start));
         var style = tearStyles[active.from];
         activateTear(reduced.matches ? -1 : active.from);
@@ -326,14 +347,14 @@
         canvas.style.top = (plates[active.to].offsetTop - headroom) + 'px';
         ctx.setTransform(dpi, 0, 0, dpi, 0, (headroom - seamY) * dpi);
         if (!reduced.matches) drawTear(t, 193 + active.from * 919, style, seamY, plates[active.from]);
-        stage.dataset.pageEdgeY = seamY.toFixed(2);
-        stage.dataset.tearDirection = style.direction;
+        setData('pageEdgeY', seamY.toFixed(2));
+        setData('tearDirection', style.direction);
         selectSection(t < .55 ? active.from : active.to);
-        stage.dataset.pageTurn = String(Math.round(t * 1000)); stage.dataset.pageTransition = String(active.from);
+        setData('pageTurn', String(Math.round(t * 1000))); setData('pageTransition', String(active.from));
       } else {
-        controls.removeAttribute('inert');
+        setAttr(controls, 'inert', false);
         activateTear(-1); selectSection(current);
-        stage.dataset.pageTurn = '1000'; stage.dataset.pageTransition = '-1';
+        setData('pageTurn', '1000'); setData('pageTransition', '-1');
       }
     };
     this.reset = function () { api.progress = 0; api.atEnd = false; api.active = false; canvas.hidden = true; introCanvas.hidden = false; activateTear(-1); api.setEnabled(false); controls.removeAttribute('inert'); introCanvas.removeAttribute('aria-hidden'); selectSection(0); stage.dataset.bookEnd = 'false'; stage.dataset.pageTurn = '0'; stage.dataset.pageTransition = '-1'; };

@@ -30,7 +30,8 @@
   var scrollUnlocked = false, peelProgress = 0, peelDistance = 1, peelFrame = 0, peelCache = null;
   var lastPeelState = 'attached';
   var gadgetSnapshotPending = false, gadgetSnapshotToken = 0;
-  var settledHeroPainted = false;
+  var settledHeroPainted = false, peelGonePainted = false;
+  function setStageData(key, value) { if (stage.dataset[key] !== value) stage.dataset[key] = value; }
   // Arrivo: l'adesivo entra capovolto (si vede il retro bianco) e si stende sul fondo lungo una piega diagonale,
   // fermandosi con l'angolo in alto a sinistra ancora sollevato. Solo dopo si può strappare.
   var ARRIVAL_MS = 1650, arrival = 0, arrived = false, arrivalFrame = 0, focusAfterArrival = false;
@@ -288,7 +289,7 @@
       foldSize: Math.max(22, Math.min(60, displayWidth * .047))
     };
     peelCache = null;
-    settledHeroPainted = false;
+    settledHeroPainted = false; peelGonePainted = false;
     gadgets.resize(layout);
     plate.resize(layout);
     pageBook.resize(width, height, dpi, Math.round(Math.max(620, height * 1.35)));
@@ -691,7 +692,7 @@
 
   function updatePeelControl() {
     var state = peelProgress <= .0001 ? 'attached' : peelProgress >= .9999 ? 'removed' : 'peeling';
-    stage.dataset.peelProgress = String(Math.round(peelProgress * 1000)); stage.dataset.peelState = state;
+    setStageData('peelProgress', String(Math.round(peelProgress * 1000))); setStageData('peelState', state);
     var copy = pageBook.atEnd ? 'Scorri in alto per tornare' : pageBook.active ? 'Scorri per continuare' : 'Scorri per staccare l’adesivo';
     if (scrollCopy.textContent !== copy) scrollCopy.textContent = copy;
     lastPeelState = state;
@@ -733,10 +734,15 @@
     var liveModels = committed && time > TEAR_MS + 300 && visiblePeel <= .0001 && !bookGone;
     gadgets.setVisible(liveModels);
     plate.render(time,liveModels,gadgetSnapshotPending);
-    heroFront.hidden = !liveModels;
-    stage.dataset.phase = phaseFor(p); stage.dataset.progress = String(Math.round(p * 1000));
-    stage.dataset.tearProgress = String(Math.round(tear * 1000));
-    stage.dataset.elapsedMs = String(Math.round(time));
+    if (heroFront.hidden !== !liveModels) heroFront.hidden = !liveModels;
+    // attributi scritti solo se cambiano (ogni scrittura fa ricalcolare gli stili e risveglia il menu)
+    setStageData('phase', phaseFor(p)); setStageData('progress', String(Math.round(p * 1000)));
+    setStageData('tearProgress', String(Math.round(tear * 1000)));
+    setStageData('elapsedMs', String(Math.round(time)));
+    // adesivo già staccato e scena già dipinta così: durante lo scroll del resto della home resta da muovere solo la piega dei fogli
+    var peelGone = p >= .9999 && visiblePeel >= .9999;
+    if (peelGone && peelGonePainted) { pageBook.render(window.scrollY, scrollUnlocked); return; }
+    peelGonePainted = peelGone;
     // The fingerprint, products and torn wordmark are already settled here.
     // Repainting their full-resolution shadows would stall the short impact.
     if(settledHeroPainted&&liveModels&&time>=plate.startMs&&p<.9999)return;
@@ -877,7 +883,11 @@
     } else if (pausedByVisibility && committed) { pausedByVisibility = false; playCommitted(); }
   });
   window.addEventListener('resize', function () {
-    if (!ready) return; endDrag(); stopPaperAudio();
+    if (!ready) return;
+    // su iPhone la barra di Safari compare e sparisce mentre si scorre: la finestra cambia altezza ma la scena (100svh) no.
+    // Rifare tutto riportava anche lo scroll indietro (scrollTo) e bloccava lo scorrimento: si rifà solo se la scena cambia misura.
+    if (layout && stage.clientWidth === layout.width && stage.clientHeight === layout.height) return;
+    endDrag(); stopPaperAudio();
     cancelAnimationFrame(resizeFrame); resizeFrame = requestAnimationFrame(function () { resize(); updateControls(); });
   });
   reducedMotion.addEventListener('change', function () {

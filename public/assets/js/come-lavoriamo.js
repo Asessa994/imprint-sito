@@ -7,7 +7,9 @@
      I fotogrammi si caricano vicino al punto attuale (cache limitata, i più lontani si scartano) e sul canvas
      resta l'ultimo fotogramma pronto finché non arriva quello giusto: niente lampeggi.
      init() restituisce la funzione che toglie tutto: usata anche con la navigazione di Astro (astro:before-swap). */
-  var CACHE_MAX = 36, AHEAD = 16, BEHIND = 6;
+  // telefoni: cache più piccola (ogni fotogramma pronto occupa memoria); i fotogrammi si decodificano fuori dal thread principale (ImageBitmap)
+  var SMALL = matchMedia('(max-width: 700px)').matches;
+  var CACHE_MAX = SMALL ? 26 : 36, AHEAD = SMALL ? 12 : 16, BEHIND = SMALL ? 5 : 6;
 
   function init() {
     var story = document.getElementById('cl-story');
@@ -24,18 +26,29 @@
       if (n < 1 || n > total) return null;
       var entry = cache.get(n);
       if (entry) return entry;
-      var img = new Image();
-      entry = { img: img, ready: false, n: n };
-      img.decoding = 'async';
+      entry = { bitmap: null, img: null, ready: false, n: n, abort: null };
+      cache.set(n, entry);
+      var done = function (bitmap, img) {
+        if (!alive || cache.get(n) !== entry) { if (bitmap) bitmap.close(); return; }
+        entry.bitmap = bitmap; entry.img = img; entry.ready = true; queue();
+      };
+      // file → ImageBitmap: la decodifica avviene fuori dal thread principale, il disegno sul canvas è immediato
+      if (window.createImageBitmap && window.fetch && window.AbortController) {
+        entry.abort = new AbortController();
+        fetch(url(n), { signal: entry.abort.signal }).then(function (r) { return r.blob(); }).then(function (blob) { return createImageBitmap(blob); })
+          .then(function (bitmap) { done(bitmap, null); }, function () { if (cache.get(n) === entry) fallback(entry); });
+      } else fallback(entry);
+      return entry;
+    }
+    function fallback(entry) {
+      var img = new Image(); entry.img = img; img.decoding = 'async';
       img.onload = function () {
         (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () {
-          if (!alive || cache.get(n) !== entry) return;
+          if (!alive || cache.get(entry.n) !== entry) return;
           entry.ready = true; queue();
         });
       };
-      img.src = url(n);
-      cache.set(n, entry);
-      return entry;
+      img.src = url(entry.n);
     }
     // tiene al massimo CACHE_MAX fotogrammi: via i più lontani da quello attuale (mai quello disegnato)
     function trim() {
@@ -43,8 +56,13 @@
       var list = Array.from(cache.values()).sort(function (a, b) { return Math.abs(b.n - target) - Math.abs(a.n - target); });
       for (var i = 0; i < list.length && cache.size > CACHE_MAX; i++) {
         if (list[i].n === drawn) continue;
-        list[i].img.onload = null; list[i].img.removeAttribute('src'); cache.delete(list[i].n);
+        drop(list[i]); cache.delete(list[i].n);
       }
+    }
+    function drop(e) {
+      if (e.abort) e.abort.abort();
+      if (e.img) { e.img.onload = null; e.img.removeAttribute('src'); }
+      if (e.bitmap) { e.bitmap.close(); e.bitmap = null; }
     }
     function preload() {
       load(target);
@@ -58,7 +76,7 @@
     function draw(entry) {
       if (!entry || entry.n === drawn) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(entry.img, 0, 0, canvas.width, canvas.height);
+      ctx.drawImage(entry.bitmap || entry.img, 0, 0, canvas.width, canvas.height);
       drawn = entry.n; story.dataset.frame = String(drawn);
     }
     function paint() {
@@ -113,7 +131,7 @@
       removeEventListener('scroll', queue);
       removeEventListener('resize', queue);
       reduced.removeEventListener('change', queue);
-      cache.forEach(function (e) { e.img.onload = null; e.img.removeAttribute('src'); });
+      cache.forEach(drop);
       cache.clear();
     };
   }

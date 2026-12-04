@@ -12,13 +12,16 @@
 
     // ---------------- renderer, scena, luci ----------------
     const canvas = document.getElementById('scena');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    // telefoni: meno pixel, niente multisampling e ombre più leggere (la scena è piccola, la differenza non si vede ma lo scroll resta fluido)
+    const small = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+    renderer.debug.checkShaderErrors = false;   // niente letture sincrone dei log degli shader: bloccavano lo scroll alla prima comparsa di ogni oggetto
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.localClippingEnabled = true;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = small ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -27,7 +30,7 @@
     const sun = new THREE.DirectionalLight(0xffffff, 1.4);
     sun.position.set(-1.0, 2.6, 2.2);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
     Object.assign(sun.shadow.camera, { left: -1.2, right: 3.0, top: 1.8, bottom: -1.8, near: 0.5, far: 8 });
     sun.shadow.bias = -0.0004;
     scene.add(sun, sun.target);
@@ -113,8 +116,9 @@
 
     // ---------------- schermo del PC: grafica retro' disegnata su un canvas ----------------
     const screenMesh = pc.getObjectByName('Schermo');
-    const sc = document.createElement('canvas'); sc.width = 1024; sc.height = 768;
+    const sc = document.createElement('canvas'); sc.width = small ? 512 : 1024; sc.height = small ? 384 : 768;   // telefono: metà risoluzione, si ricarica 4 volte più in fretta
     const ctx = sc.getContext('2d');
+    if (small) ctx.scale(.5, .5);   // si disegna sempre in coordinate 1024×768
     const screenTex = new THREE.CanvasTexture(sc);
     screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.flipY = false; screenTex.anisotropy = 4;
     screenMesh.material = new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false });
@@ -250,6 +254,16 @@
     }
     addEventListener('resize', resize);
     resize(); readScroll();
+
+    // shader preparati subito, con tutti gli oggetti accesi: così non si compilano a metà scroll quando un oggetto compare
+    // compileAsync aspetta che il browser finisca in parallelo; il render di prova (subito cancellato dal primo fotogramma vero)
+    // collega uniform e texture prima che la scena compaia, invece che durante lo scroll
+    {
+      const hidden = [];
+      scene.traverse(o => { if (!o.visible) { hidden.push(o); o.visible = true; } });
+      try { await renderer.compileAsync(scene, camera); renderer.render(scene, camera); } catch (e) {}
+      hidden.forEach(o => { o.visible = false; });
+    }
 
     const clock = new THREE.Clock();
     function frame() {

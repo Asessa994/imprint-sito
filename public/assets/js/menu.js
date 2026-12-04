@@ -38,11 +38,14 @@
       }
     }
     function resize() {
-      w = slot.clientWidth; h = slot.clientHeight;
-      dpi = Math.min(devicePixelRatio || 1, maxDpi);
+      // stessa misura (su iPhone la barra di Safari cambia solo l'altezza della finestra): la tela resta com'è
+      var nw = slot.clientWidth, nh = slot.clientHeight, nd = Math.min(devicePixelRatio || 1, maxDpi);
+      if (nw === w && nh === h && nd === dpi && canvas.width > 1) return false;
+      w = nw; h = nh; dpi = nd;
       cw = w * (1 + pad.l + pad.r); ch = h * (1 + pad.t + pad.b);
       canvas.width = Math.max(1, Math.round(cw * dpi)); canvas.height = Math.max(1, Math.round(ch * dpi));
       buffer.width = canvas.width; buffer.height = canvas.height;
+      return true;
     }
     function triangle(image, a, b, c) {
       var den = a.u * (b.v - c.v) + b.u * (c.v - a.v) + c.u * (a.v - b.v);
@@ -169,9 +172,11 @@
     var editing = stage && stage.dataset.layoutEditor === 'true';
     var scrolled = pageMode || window.scrollY > 4;
     var visible = !editing && (open || phase === 'complete' || (scrolled && phase !== 'waiting' && phase !== 'loading'));
-    header.dataset.visible = String(visible);
-    header.dataset.scrolled = String(scrolled);
-    header.dataset.section = stage ? (stage.dataset.section || 'entry') : pageTone();
+    // scritti solo se cambiano: sync gira a ogni fotogramma di scroll
+    var section = stage ? (stage.dataset.section || 'entry') : pageTone();
+    if (header.dataset.visible !== String(visible)) header.dataset.visible = String(visible);
+    if (header.dataset.scrolled !== String(scrolled)) header.dataset.scrolled = String(scrolled);
+    if (header.dataset.section !== section) header.dataset.section = section;
     var wantLogo = visible && scrolled;
     if (wantLogo !== stuck && textureReady) { stuck = wantLogo; logoAnim.to(stuck ? 1 : 0); }
   }
@@ -187,7 +192,7 @@
   var frame = 0;
   addEventListener('scroll', function () { if (!frame) frame = requestAnimationFrame(function () { frame = 0; sync(); }); }, { passive: true });
   if (stage) new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ['data-phase', 'data-section', 'data-layout-editor'] });
-  addEventListener('resize', function () { logoSticker.resize(); logoAnim.redraw(); if (open) { bigSticker.resize(); bigAnim.redraw(); } });
+  addEventListener('resize', function () { if (logoSticker.resize()) logoAnim.redraw(); if (open && bigSticker.resize()) bigAnim.redraw(); });
   sync();
 
   // logo: torna all'inizio della home senza ricaricare

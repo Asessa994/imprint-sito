@@ -92,11 +92,12 @@
         if(state==='approaching')holder.dataset.arrivalMs=String(Math.round(time));
         if(state==='impact')holder.dataset.impactMs=String(Math.round(time));
       }
-      holder.dataset.state=state;stage.dataset.plateState=state;
+      if(holder.dataset.state!==state)holder.dataset.state=state;if(stage.dataset.plateState!==state)stage.dataset.plateState=state;
       var nextVisible=Boolean(live&&state!=='waiting');
       if(nextVisible!==visible){visible=nextVisible;frozen=!visible;if(!visible)stop();else wake();}
       if(visible&&frozen&&!capturing){frozen=false;wake();}
-      holder.dataset.visible=String(visible);holder.inert=!visible||state!=='landed';hit.disabled=holder.inert;
+      var off=!visible||state!=='landed';
+      if(holder.dataset.visible!==String(visible))holder.dataset.visible=String(visible);if(holder.inert!==off)holder.inert=off;if(hit.disabled!==off)hit.disabled=off;
       if(!layout||state==='waiting'){holder.style.opacity='0';return;}
       var scaleX=1,scaleY=1,x=0,y=0,tilt=angle,rotationX=0,blur=5,shadowY=5;
       if(p<.46){
